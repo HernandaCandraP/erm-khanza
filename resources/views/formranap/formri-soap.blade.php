@@ -182,6 +182,16 @@
                           <button type="button" class="form-control btn btn-primary btn-sm" data-toggle="modal" data-target=".modal-riwayat-ekg">Riwayat EKG</button>
                         </div>
                       </div>
+
+                      <div class="form-group row">
+                        @if ($riwayatkonsul)
+                          @if (!$riwayatkonsul->uraian_jawaban)
+                          <div class="col-sm-6">
+                            <a href="{{ route('formri-konsulmedik', ['no_rawat' => $no_rawat]) }}" type="button" class="form-control btn btn-danger btn-sm">Konsul Belum Dijawab !!!</a>
+                          </div>
+                          @endif
+                        @endif
+                      </div>
                     </div>
                     <div class="col-sm-12">
                       <hr>
@@ -323,7 +333,7 @@
         @foreach ($datalistnorawatperresep as $key => $value)
           <tr>
             <th rowspan="{{$value->total +1}}"> {{$key+1}}. </th>
-            <th rowspan="{{$value->total +1}}">{{$value->no_resep}}<br>
+            <th rowspan="{{$value->total +1}}">{{$value->no_resep}}<br><a class="text-danger">{{$value->nm_dokter}}</a><br>
               <button type="button" value="{{$value->no_resep}}#*#{{$datalistnorawatlengkap}}" class="btn btn-success btn-sm copyresep">
                 Copy Resep
               </button>

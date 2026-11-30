@@ -1305,6 +1305,34 @@ class FormController extends Controller
         ]);
     }
 
+    public function usg(Request $request){
+        // get session nama & kode poli
+        $kd_dokter = Session::get('username');
+        $nmpoli = Session::get('nmpoli');
+        $cekriwayatusg = 0;
+
+        $detailpasien = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur')->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('no_rawat', $request->no_rawat)->get();
+        $no_rawat = $request->no_rawat;
+
+        if (DB::table('hasil_pemeriksaan_usg')->where('no_rawat', '=', $no_rawat)->exists()) {
+            $cekriwayatusg = 1;
+            $pem_usg = DB::table('hasil_pemeriksaan_usg')->select('hasil_pemeriksaan_usg.*', 'pegawai.nama')->where('no_rawat', '=',$no_rawat)->leftjoin('pegawai', 'pegawai.nik', 'hasil_pemeriksaan_usg.kd_dokter')->first();
+        }else{
+            $pem_usg = DB::table('hasil_pemeriksaan_usg')->first();
+            foreach ($pem_usg as $key => $value) {
+                $pem_usg->$key = "";
+            }
+            $pem_usg->kd_dokter = $kd_dokter;
+            $pem_usg->nama = Auth::guard('pegawai')->user()->nama;
+        }
+        return view('form/pemeriksaanusg', [
+            'detailpasien' => $detailpasien, 
+            'pem_usg' => $pem_usg,
+            'cekriwayatusg' => $cekriwayatusg,
+            'no_rawat' => $no_rawat
+        ]);
+    }
+
     public function rjresumegabung(Request $request){
         // dd($request->all());
         // get session nama & kode poli
@@ -2039,6 +2067,32 @@ class FormController extends Controller
             ];
             return $this->func_create($request, $HasilPemeriksaanEKG, 'hasil_pemeriksaan_ekg', 'ekg');
         }
+        elseif ($request->tabel == 'HasilPemeriksaanUSG') {
+            $HasilPemeriksaanUSG = [
+                'no_rawat' => $request->no_rawat,
+                'kd_dokter' => $request->nip,
+                'tanggal' => $request->tanggal,
+                'kiriman_dari' => $request->kiriman_dari,
+                'hta' => $request->hta,
+                'diagnosa_klinis' => $request->diagnosa_klinis,
+                'jenis_prestasi' => $request->jenis_prestasi,
+                'kantong_gestasi' => $request->kantong_gestasi,
+                'panjang_femur' => $request->panjang_femur,
+                'derajat_maturitas' => $request->derajat_maturitas,
+                'peluang_sex' => $request->peluang_sex,
+                'ukuran_bokongkepala' => $request->ukuran_bokongkepala,
+                'lingkar_abdomen' => $request->lingkar_abdomen,
+                'jumlah_air_ketuban' => $request->jumlah_air_ketuban,
+                'diameter_biparietal' => $request->diameter_biparietal,
+                'tafsiran_berat_janin' => $request->tafsiran_berat_janin,
+                'usia_kehamilan' => $request->usia_kehamilan,
+                'indek_cairan_ketuban' => $request->indek_cairan_ketuban,
+                'plasenta_berimplatansi' => $request->plasenta_berimplatansi,
+                'kelainan_kongenital' => $request->kelainan_kongenital,
+                'kesimpulan' => $request->kesimpulan
+            ];
+            return $this->func_create($request, $HasilPemeriksaanUSG, 'hasil_pemeriksaan_usg', 'usg');
+        }
         elseif ($request->tabel == 'DataPemeriksaanRawatJalan') {
             // jika diagnosa terisi, cek no rawat sebelumnya apakah sudah ada diagnosa yang sama dengan diagnosa no rawat baru
             $status_penyakit = "Baru";
@@ -2099,11 +2153,15 @@ class FormController extends Controller
                     $request->tgl_peresepan =  $request->tgl_perawatan2;
                     $this->create($request);
                     // Menambahkan obat ke plan
-                    $listResep = " \r\n";
-                    foreach ($request->jumlah as $key => $value) {
-                        $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $request->resep[$key])->first();
-                        $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
-                    }
+                    // $listResep = " \r\n";
+                    // foreach ($request->jumlah as $key => $value) {
+                    //     $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $request->resep[$key])->first();
+                    //     if (!str_contains($namaObat->nama_brng, "Handsco") && !str_contains($namaObat->nama_brng, "Spuit")) {
+                    //         $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
+                    //     }
+                    // }
+                    $sekuel = new Sekuel();
+                    $listResep = $sekuel->obatkeplan($request->jumlah, $request->resep, $request->aturan_pakai);
                     $request->rtl = $request->rtl . $listResep;
                 }
                 if($request->jumlahracik != null || $request->resepracik){
@@ -2446,11 +2504,13 @@ class FormController extends Controller
             $this->create($request);
             
             // Menambahkan obat ke terapi
-            $listResep = " \r\n";
-            foreach ($request->jumlah as $key => $value) {
-                $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $request->resep[$key])->first();
-                $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
-            }
+            // $listResep = " \r\n";
+            // foreach ($request->jumlah as $key => $value) {
+            //     $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $request->resep[$key])->first();
+            //     $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
+            // }
+            $sekuel = new Sekuel();
+            $listResep = $sekuel->obatkeplan($request->jumlah, $request->resep, $request->aturan_pakai);
             $request->terapi = $request->terapi . $listResep;
         }
         if($request->pemeriksaanrad != null){
@@ -2700,6 +2760,15 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listpemeriksaanekg', $data, 'Tidak Ada EKG');
         }
+        elseif($request->tabel == 'PemeriksaanUSG'){            
+            $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
+                ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
+                ->join('hasil_pemeriksaan_usg as c', 'a.no_rawat','=', 'c.no_rawat')
+                ->leftjoin('pegawai as d', 'c.kd_dokter','=', 'd.nik')
+                ->orderby('c.no_rawat', 'DESC')
+                ->where('a.no_rawat', $request->no_rawat);
+            return $this->func_listdata($request, 'form/listpemeriksaanusg', $data, 'Tidak Ada USG');
+        }
         else{
             dd("kosong");
         }
@@ -2720,6 +2789,63 @@ class FormController extends Controller
             ]);
         }
     }
+
+    public function persetujuan(Request $request){
+        dd(1);
+    }
+
+    public function antrian(Request $request) {
+        // Validasi data yang dikirim via AJAX
+        $request->validate([
+            'nm_poli'   => 'required|string|max:100',
+            'antrian'   => 'required|integer',
+            'nm_dokter' => 'required|string|max:100',
+            'nm_pasien' => 'required|string|max:100',
+        ]);
+        $hapusNamaPoli = "Poliklinik ";
+        $teksBersih = str_replace($hapusNamaPoli, "",$request->nm_poli);
+        try {
+            // Menyimpan ke tabel antrianpoli2 menggunakan Query Builder Laravel
+            DB::table('antripoli2')->delete();
+            DB::table('antripoli2')->insert([
+                'nm_poli'   => $teksBersih,
+                'antrian'   => $request->antrian,
+                'nm_dokter' => $request->nm_dokter,
+                'nm_pasien' => $request->nm_pasien,
+                // 'created_at' => now(), // Uncomment jika tabel Anda memiliki kolom timestamp
+                // 'updated_at' => now(),
+            ]);
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Antrean berhasil disimpan!'
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+    public function antrian_delete(Request $request) {
+        try {
+            // Menyimpan ke tabel antrianpoli2 menggunakan Query Builder Laravel
+            DB::table('antripoli2')->delete();
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'berhasil dihapus!'
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
 
     public function delete(Request $request)
     {
@@ -2762,6 +2888,9 @@ class FormController extends Controller
         }
         elseif($request->tabel == 'HasilPemeriksaanEKG'){
             return $this->func_delete($request, 'hasil_pemeriksaan_ekg', "false");
+        }
+        elseif($request->tabel == 'HasilPemeriksaanUSG'){
+            return $this->func_delete($request, 'hasil_pemeriksaan_usg', "false");
         }
         elseif($request->tabel == 'PenangananDokter'){
             // return $this->func_delete($request, 'rawat_jl_dr', "form-penanganandokter");

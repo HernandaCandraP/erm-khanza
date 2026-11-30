@@ -111,6 +111,52 @@ class Sekuel{
 
         return array($riwayatekg);
     }
+
+    public function getnopermintaan($prefik, $nama_tabel, $nama_kolom, $tanggal){
+        $data = date('Ymd', strtotime($tanggal));
+        $noorder = DB::table($nama_tabel)->where($nama_kolom,  'like', '%' . $data . '%')->orderby($nama_kolom, 'DESC');
+            
+        if($noorder->count() == 0){
+            $noorderpermintaan = $prefik. $data . sprintf("%04s", 1);
+        }else{
+            $kode_lama = $noorder->first()->$nama_kolom;
+            $nomor_urut = (int)substr($kode_lama, 10);
+            $nomor_baru = $nomor_urut + 1; 
+            $noorderpermintaan = $prefik. $data . sprintf("%04d", $nomor_baru);
+        }
+        return $noorderpermintaan;
+    }
+
+    public function obatkeplan($jumlah, $resep, $aturan_pakai){
+        $listResep = " \r\n";
+        foreach ($jumlah as $key => $value) {
+            $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $resep[$key])->first();
+            // if (!str_contains($namaObat->nama_brng, "Handsco") && !str_contains($namaObat->nama_brng, "Spuit") 
+            //     && !str_contains($namaObat->nama_brng, "Masker") && !str_contains($namaObat->nama_brng, "Aqua" )) {
+            //     $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
+            // }
+
+            $ignoredKeywords = ['handsco', 'spuit', 'masker', 'aqua', 'infuset', 'dermafix', 'surflo'];
+            $namaBarangLower = strtolower($namaObat->nama_brng);
+            $matches = array_filter($ignoredKeywords, function($keyword) use ($namaBarangLower) {
+                return str_contains($namaBarangLower, $keyword);
+            });
+            if (empty($matches)) {
+                $listResep .= $namaObat->nama_brng . " " . $aturan_pakai[$key] . "\r\n";
+            }
+            // // Pastikan semua kata kunci di bawah ditulis dalam huruf kecil (lowercase)
+            // $ignoredKeywords = ['handsco', 'spuit', 'masker', 'aqua'];
+
+            // // Ubah nama barang menjadi lowercase untuk perbandingan yang adil
+            // $namaBarangLower = strtolower($namaObat->nama_brng);
+
+            // // Cek apakah nama barang (sama persis) TIDAK ADA di dalam array pengecualian
+            // if (!in_array($namaBarangLower, $ignoredKeywords)) {
+            //     $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
+            // }
+        }
+        return $listResep;
+    }
 }
 
 ?>

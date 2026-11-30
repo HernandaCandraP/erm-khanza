@@ -3,6 +3,7 @@
 <head>
     @include('template.head')
     <link rel="stylesheet" href="{{asset('tampilan/plugins/daterangepicker/daterangepicker.css')}}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body class="hold-transition sidebar-mini">
 <div class="wrapper">
@@ -77,7 +78,16 @@
                           @endif
                           <div class="text-center">{{$key->no_peserta}}</div>
                         </th>
-                        <td>{{$key->no_rkm_medis}}</td>
+                        <td>{{$key->no_rkm_medis}}<br>
+                          <a href="#" class="btn btn-success btn-xs btn-antri" 
+                            data-nmpoli="{{Session::get('nmpoli')}}" 
+                            data-antrian="{{$no+1}}" 
+                            data-nmdokter="{{$key->nm_dokter}}" 
+                            data-nmpasien="{{$key->nm_pasien}} ">
+                            <i class="fas fa-play"></i>
+                          </a>
+                          <a href="#" class="btn btn-danger btn-xs btn-antri-delete"><i class="fas fa-stop"></i></a>
+                        </td>
                         <td>
                           {{-- <a href="{{ route('pasien/ralan', ['no_rawat' => $key->no_rawat]) }}">{{$key->nm_pasien}}</a> --}}
                           {{$key->nm_pasien}} 
@@ -170,6 +180,7 @@
 <!-- date-range-picker -->
 <script src="{{asset('tampilan/plugins/daterangepicker/daterangepicker.js')}}"></script>
 
+
 <script>
   $(function () {
     $('.knob').knob({
@@ -178,6 +189,75 @@
     })
     $('#reservation').daterangepicker()
   })
+  $(document).ready(function() {
+    // Mengatur CSRF Token secara global untuk semua request AJAX Laravel
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    // Gunakan event delegation $(document).on untuk mendukung elemen dinamis
+    $(document).on('click', '.btn-antri', function(e) {
+        e.preventDefault();
+
+        // Ambil data dari atribut tombol
+        var nm_poli   = $(this).data('nmpoli');
+        var antrian   = $(this).data('antrian');
+        var nm_dokter = $(this).data('nmdokter');
+        var nm_pasien = $(this).data('nmpasien');
+
+        if(confirm("Apakah Anda ingin memproses antrean untuk " + nm_pasien + "?")) {
+            $.ajax({
+                url: "{{ route('antrian') }}", // Menggunakan named route Laravel 6
+                type: 'POST',
+                data: {
+                    nm_poli: nm_poli,
+                    antrian: antrian,
+                    nm_dokter: nm_dokter,
+                    nm_pasien: nm_pasien
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if(response.status == 'success') {
+                        // alert(response.message);
+                        // location.reload(); // Refresh halaman atau update UI tabel
+                    } else {
+                        // alert('Gagal: ' + response.message);
+                    }
+                },
+                error: function(xhr) {
+                    alert('Terjadi kesalahan pada server. Silakan coba lagi.');
+                    console.log(xhr.responseText);
+                }
+            });
+        }
+    });
+    $(document).on('click', '.btn-antri-delete', function(e) {
+      if(confirm("Apakah Anda ingin memproses antrean untuk ?")) {
+            $.ajax({
+                url: "{{ route('antrian-delete') }}", // Menggunakan named route Laravel 6
+                type: 'POST',
+                data: {
+                    
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if(response.status == 'success') {
+                        // alert(response.message);
+                        // location.reload(); // Refresh halaman atau update UI tabel
+                    } else {
+                        // alert('Gagal: ' + response.message);
+                    }
+                },
+                error: function(xhr) {
+                    alert('Terjadi kesalahan pada server. Silakan coba lagi.');
+                    console.log(xhr.responseText);
+                }
+            });
+        }
+    });
+});
 </script>
 </body>
 </html>

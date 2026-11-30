@@ -187,9 +187,24 @@
                       <textarea disabled class="form-control form-control-sm" rows="2" name="evaluasi" autocomplete="off" style="width: 100%">{{$value->evaluasi}}</textarea>
                     </div>
                   </div>
-                  <div class="col-sm-12 text-center">
+                  <div class="col-sm-6 text-center">
                     @if (Auth::guard('pegawai')->user()->level != 'Apotek')
                       <a href="{{ route('formri-rincianbiaya', ['no_rawat' => $value->no_rawat]) }}" class="btn btn-success btn-sm">Rincian Total Biaya</a>
+                    @endif
+                  </div>
+                  <div class="col-sm-6 text-center">
+                    @if (str_contains($value->evaluasi, "-verif"))
+                      <div class="form-control-sm text-success"> Sudah Verifikasi CPPT</div>
+                    @else
+                      <a href="#" 
+                      class="form-control-sm btn btn-block btn-warning btn-xs btn-verifikasi" 
+                      data-id="{{ $key + 1 }}"
+                      data-no="{{ $value->no_rawat }}"
+                      data-tanggal="{{ $value->tgl_perawatan }}"
+                      data-jam="{{ $value->jam_rawat }}"
+                      data-evaluasi="{{ $value->evaluasi }}">
+                      Verifikasi CPPT
+                      </a>
                     @endif
                   </div>
                 @endforeach
@@ -207,6 +222,41 @@
   </div>
   <!-- /.content-wrapper -->
 
+  <!-- Modal Edit / Verifikasi CPPT -->
+<div class="modal fade" id="modalEditCPPT" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <!-- Form Aksi diarahkan ke Route Update Laravel -->
+                <meta name="csrf-token" content="{{ csrf_token() }}">
+                
+                <div class="modal-body">
+                    <!-- ID Tersembunyi untuk acuan query update -->
+                    <input type="hidden" name="id" id="edit_id">
+                    <div class="form-group">
+                        <label>No. Rawat</label><div id="no_rawat"></div>
+                        <input type="text" name="no_rawat" id="edit_no_rawat" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tanggal Perawatan</label>
+                        <input type="date" name="tanggal" id="edit_tanggal" class="form-control" readonly>
+                        <input type="time" name="jam" id="edit_jam" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group" hidden>
+                        <label>Evaluasi</label>
+                        <textarea name="evaluasi" id="edit_evaluasi" class="form-control" rows="4"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="btn-simpan">Verifikasi</button>
+                </div>
+            {{-- </form> --}}
+        </div>
+    </div>
+</div>
+
   <!-- Main Footer -->
   <footer class="main-footer">
   @include('template.footer')
@@ -216,5 +266,69 @@
 
 <!-- SCRIPTS -->
 @include('template.script_table')
+<script>
+$(document).ready(function() {
+    // Ketika tombol Verifikasi CPPT diklik
+    $('.btn-verifikasi').on('click', function(e) {
+        e.preventDefault();
+
+        // 1. Ambil data dari atribut tombol
+        let id       = $(this).data('id');
+        let no_rawat = $(this).data('no');
+        let tanggal  = $(this).data('tanggal');
+        let jam      = $(this).data('jam');
+        let evaluasi = $(this).data('evaluasi');
+
+        // 2. Masukkan data ke dalam input Form Modal
+        $('#edit_id').val(id);
+        $('#edit_no_rawat').val(no_rawat);
+        $('#edit_tanggal').val(tanggal);
+        $('#edit_jam').val(jam);
+        $('#edit_evaluasi').val(evaluasi);
+        
+        // 3. Tampilkan bootstrap modal (Pastikan ID modal sesuai)
+        $('#modalEditCPPT').modal('show');
+    });
+
+    $('#btn-simpan').on('click', function() {
+        var edit_id = $('#edit_id').val();
+        var edit_no_rawat = $('#edit_no_rawat').val();
+        var edit_tanggal = $('#edit_tanggal').val();
+        var edit_jam = $('#edit_jam').val();
+        var edit_evaluasi = $('#edit_evaluasi').val();
+
+        // Jalankan AJAX POST
+        $.ajax({
+            url: "{{route('verifikasi.update')}}",
+            type: "POST",
+            dataType: "json",
+            data: {
+                edit_id: edit_id,
+                edit_no_rawat: edit_no_rawat,
+                edit_tanggal: edit_tanggal,
+                edit_jam: edit_jam,
+                edit_evaluasi: edit_evaluasi,
+                _token: $('meta[name="csrf-token"]').attr('content') // CSRF Token Laravel
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert(response.message);
+                    $('#modalEditCPPT').modal('hide'); // Tutup modal
+                    location.reload(); // Reload halaman untuk melihat perubahan jika diperlukan
+                } else {
+                    alert('Gagal menyimpan: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error) {
+                alert('Terjadi kesalahan sistem. Silakan coba lagi.');
+                console.log(xhr.responseText);
+            }
+        });
+    });
+
+
+});
+
+</script>
 </body>
 </html>

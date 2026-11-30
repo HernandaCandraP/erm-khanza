@@ -438,8 +438,9 @@ class FormControllerRanap extends Controller
             ->whereIn('ro.no_rawat', $arraylistnorawat)->get();
 
         // ambil total obat per resep untuk menghitung colspan
-        $datalistnorawatperresep = DB::table('resep_obat as ro')->select('ro.no_resep', DB::raw('count(*) as total'))
+        $datalistnorawatperresep = DB::table('resep_obat as ro')->select('ro.no_resep','dr.nm_dokter', DB::raw('count(*) as total'))
             ->join('resep_dokter as rd', 'rd.no_resep','=', 'ro.no_resep')
+            ->leftjoin('dokter as dr', 'dr.kd_dokter','=', 'ro.kd_dokter')
             ->orderby('ro.no_resep', 'DESC')
             ->groupby('ro.no_resep')
             ->where('ro.status', 'ranap')
@@ -456,6 +457,16 @@ class FormControllerRanap extends Controller
         list($riwayatlab, $riwayatdelatillab) = $sekuel->riwayatlab($request->no_rawat);
         list($pasienrad, $hasilrad, $getgambar, $grouprad) = $sekuel->riwayatrad($request->no_rawat);
         list($riwayatekg) = $sekuel->riwayatekg($request->no_rawat);
+
+        $riwayatkonsul= DB::table('konsultasi_medik as konsul')
+            ->select('konsul.*', 'jawaban.tanggal as tanggal_jawaban', 'jawaban.diagnosa_kerja as diagnosa_kerja_jawaban', 'jawaban.uraian_jawaban')
+            ->leftjoin('jawaban_konsultasi_medik as jawaban', 'jawaban.no_permintaan', '=', 'konsul.no_permintaan')
+            ->where('konsul.no_rawat',  $request->no_rawat)
+            ->where('konsul.kd_dokter_dikonsuli',  $kd_dokter)
+            ->orderby('konsul.tanggal', 'DESC')
+            ->first();
+
+            // dd(session::get('nm_sps'), $riwayatkonsul);
 
         return view('formranap/formri-soap', [
             'detailpasien' => $detailpasien,
@@ -475,6 +486,7 @@ class FormControllerRanap extends Controller
             'hasilrad' => $hasilrad,
             'grouprad' => $grouprad,
             'riwayatekg' => $riwayatekg,
+            'riwayatkonsul' => $riwayatkonsul,
         ]);
     }
 
@@ -864,13 +876,8 @@ class FormControllerRanap extends Controller
                 }
                 
                 // Menambahkan obat ke plan
-                $listResep = " \r\n";
-                foreach ($request->jumlah as $key => $value) {
-                    $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $request->resep[$key])->first();
-                    if (!str_contains($namaObat->nama_brng, "Handsco") && !str_contains($namaObat->nama_brng, "Spuit")) {
-                        $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
-                    }
-                }
+                $sekuel = new Sekuel();
+                $listResep = $sekuel->obatkeplan($request->jumlah, $request->resep, $request->aturan_pakai);
                 $request->rtl = $request->rtl . $listResep;
 
             }elseif($request->jumlahpulang != null || $request->reseppulang){
@@ -1061,7 +1068,7 @@ class FormControllerRanap extends Controller
         }
         elseif ($request->tabel == 'PenilaianAwalMedisKebidananRawatInap') {
             $permintaan = $this->permintan($request);
-            $request->tata = $permintaan['terapi'];
+            $request->tata = $request->tata. " ". $permintaan['terapi'];
             $request->lab = $permintaan['lab'];
 
             $PenilaianAwalMedisKebidananRawatInap = [
@@ -1115,6 +1122,7 @@ class FormControllerRanap extends Controller
                 'tata'=> $request->tata,
                 'edukasi'=> $request->edukasi
             ];
+            $this->simpanawalmediskesoap($request);
             return $this->func_create($request, $PenilaianAwalMedisKebidananRawatInap, 'penilaian_medis_ranap_kandungan', 'formri-mediskebidanan');
         }
         elseif ($request->tabel == 'PermintaanLabRawatInap') {
@@ -1297,6 +1305,22 @@ class FormControllerRanap extends Controller
             ];
             return $this->func_create($request, $HasilPemeriksaanEKG, 'hasil_pemeriksaan_ekg', 'ekgranap');
         }
+        elseif ($request->tabel == 'KonsulMedik') {
+            $sekuel = new Sekuel();
+            $nopermintaan = $sekuel->getnopermintaan('KM','konsultasi_medik','no_permintaan',$request->tanggal);
+
+            $HasilKonsulMedik = [
+                'no_permintaan' => $nopermintaan,
+                'no_rawat' => $request->no_rawat,
+                'tanggal' => $request->tanggal,
+                'jenis_permintaan' => $request->jenis_permintaan,
+                'kd_dokter' => $request->nip,
+                'kd_dokter_dikonsuli' => $request->kd_dokter_dikonsuli,
+                'diagnosa_kerja' => $request->diagnosa_kerja,
+                'uraian_konsultasi' => $request->uraian_konsultasi
+            ];
+            return $this->func_create($request, $HasilKonsulMedik, 'konsultasi_medik', 'formri-konsulmedik');
+        }
         else{
             dd("nama tabel kosong");
         }
@@ -1318,12 +1342,8 @@ class FormControllerRanap extends Controller
             // $request->tgl_peresepan =  $getdate;
             $this->create($request);
             
-            // Menambahkan obat ke terapi
-            $listResep = " \r\n";
-            foreach ($request->jumlah as $key => $value) {
-                $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $request->resep[$key])->first();
-                $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
-            }
+            $sekuel = new Sekuel();
+            $listResep = $sekuel->obatkeplan($request->jumlah, $request->resep, $request->aturan_pakai);
             $request->terapi = $request->terapi . $listResep;
         }
         if($request->pemeriksaanrad != null){
@@ -1402,6 +1422,111 @@ class FormControllerRanap extends Controller
             return redirect()->back()->withInput();
         }
     }
+
+    public function konsulmedik(Request $request){
+        $kd_dokter = Session::get('username');
+        $nama_dokter = Auth::guard('pegawai')->user()->nama;
+        $nmpoli = Session::get('nmpoli');
+        $no_rawat = $request->no_rawat;
+
+        $detailpasien = DB::table('kamar_inap as ki')->select('ki.*', 'p.no_rkm_medis', 'p.nm_pasien', 'b.nm_bangsal', 'k.kd_kamar', 'rp.no_rawat', 'p.umur')
+            ->leftjoin('reg_periksa as rp', 'rp.no_rawat', '=', 'ki.no_rawat')
+            ->leftjoin('pasien as p', 'p.no_rkm_medis', '=', 'rp.no_rkm_medis')
+            ->leftjoin('kamar as k', 'k.kd_kamar', '=', 'ki.kd_kamar')
+            ->leftjoin('bangsal as b', 'b.kd_bangsal', '=', 'k.kd_bangsal')
+            ->leftjoin('dpjp_ranap as dr', 'dr.no_rawat', '=', 'ki.no_rawat')
+            ->where('ki.no_rawat', $request->no_rawat )
+            ->get();
+
+        $listkonsulmedik = DB::table('konsultasi_medik')->first();
+        foreach ($listkonsulmedik as $key => $value) {
+            $listkonsulmedik->$key = "";
+        }
+
+        $riwayatkonsul= DB::table('konsultasi_medik as konsul')
+            ->select('konsul.*', 'd.nm_dokter as nm_dokter', 'c.nm_dokter as nm_dokter_dikonsuli', 'jawaban.tanggal as tanggal_jawaban', 'jawaban.diagnosa_kerja as diagnosa_kerja_jawaban', 'jawaban.uraian_jawaban')
+            ->leftjoin('dokter as d', 'd.kd_dokter', '=', 'konsul.kd_dokter')
+            ->leftjoin('dokter as c', 'c.kd_dokter', '=', 'konsul.kd_dokter_dikonsuli')
+            ->leftjoin('jawaban_konsultasi_medik as jawaban', 'jawaban.no_permintaan', '=', 'konsul.no_permintaan')
+            ->where('konsul.no_rawat',  $request->no_rawat)
+            ->orderby('konsul.tanggal', 'DESC')
+            ->get();
+
+        $listdokter = DB::table('dokter')->where('status', '1')
+            ->whereNotIn('kd_dokter', [$kd_dokter, "-"])
+            ->orderby('nm_dokter', 'ASC')->get();
+        return view('formall/konsulmedik', [
+            'nama_dokter' => $nama_dokter,
+            'no_rawat' => $no_rawat, 
+            'detailpasien' => $detailpasien, 
+            'listkonsulmedik' => $listkonsulmedik, 
+            'listdokter' => $listdokter, 
+            'riwayatkonsul' => $riwayatkonsul,
+            'kd_dokter' => $kd_dokter, 
+        ]);
+    }
+
+    public function simpanJawaban(Request $request){
+        // 1. Validasi input
+        $request->validate([
+            'no_permintaan' => 'required',
+            'jawaban' => 'required|string',
+            'diagnosa' => 'required|string',
+        ]);
+
+        try {
+
+            $konsulmedik = [
+                'no_permintaan' => $request->no_permintaan,
+                'tanggal' => Carbon::now()->toDateTimeString(),
+                'diagnosa_kerja' => $request->diagnosa,
+                'uraian_jawaban' => $request->jawaban
+            ];
+
+            // 2. Insert data ke tabel jawaban_konsultasi_medik
+            DB::table('jawaban_konsultasi_medik')
+                ->updateOrInsert(['no_permintaan' => $request->no_permintaan], 
+                    $konsulmedik
+                );
+
+            // 3. Kembalikan response sukses dalam format JSON
+            return response()->json([
+                'success' => true,
+                'message' => 'Jawaban konsultasi medik berhasil disimpan!'
+            ]);
+
+        } catch (\Exception $e) {
+            // Jika terjadi error pada query database
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function verifikasi(Request $request)
+    {
+        $evalusi = $request->edit_evaluasi . "\r\nSUDAH DIVERIFIKASI";
+        try {
+            DB::table('pemeriksaan_ranap')->where('no_rawat', $request->edit_no_rawat)
+                ->where('tgl_perawatan', $request->edit_tanggal)
+                ->where('jam_rawat', $request->edit_jam)
+                ->update(['evaluasi' => $evalusi]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Jawaban konsultasi medik berhasil disimpan!'
+            ]);
+
+        } catch (\Exception $e) {
+            // Jika terjadi error pada query database
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
 
     public function listdata(Request $request){
         // dd($request->all());

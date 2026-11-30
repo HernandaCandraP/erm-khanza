@@ -18,6 +18,12 @@
 <div class="col-sm-2 pt-2">
   <a href="{{ route('ekg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/ekg') ? 'active' : '' }}">EKG</a>
 </div>
+<div class="col-sm-2 pt-2">
+  <a href="{{ route('usg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/usg') ? 'active' : '' }}">USG</a>
+</div>
+<div class="col-sm-2 pt-2">
+  <a href="{{ route('persetujuan', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/persetujuan') ? 'active' : '' }}">Persetujuan</a>
+</div>
 {{-- <div class="col-sm-2 pt-2">
   <a href="{{ route('form-resumegabung', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/resumegabung') ? 'active' : '' }}">Resume Rawat Gabung</a>
 </div> --}}

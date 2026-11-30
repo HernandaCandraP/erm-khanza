@@ -41,9 +41,9 @@
                       <div class="col-7">&nbsp; {{$detailpasien[0]->umur}}</div>
                     </div>
                   </div>
-                  <div class="col-sm-6 pt-3">
+                  {{-- <div class="col-sm-6 pt-3">
                     <a href="{{ route('form/listdata', ['no_rawat' => $detailpasien[0]->no_rawat, 'tabel' => 'PemeriksaanEKG']) }}" class="btn btn-warning btn-sm">Riwayat Pemeriksaan EKG</a>
-                  </div>
+                  </div> --}}
                   </div>
                 </div>
               </form>

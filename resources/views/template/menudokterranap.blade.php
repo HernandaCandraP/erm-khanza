@@ -14,11 +14,16 @@
   <a href="{{ route('formri-resume', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/resume') ? 'active' : '' }}">Resume</a>
 </div>
 <div class="col-sm-2 pt-2">
-  <a href="{{ route('ekgranap', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/ekg') ? 'active' : '' }}">EKG</a>
+  <a href="{{ route('formri-konsulmedik', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/konsulmedik') ? 'active' : '' }}">Konsul Medik</a>
 </div>
 <div class="col-sm-2 pt-2">
-  <a href="{{ route('edukasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/edukasi') ? 'active' : '' }}">Edukasi</a>
+  <a href="{{ route('ekgranap', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/ekg') ? 'active' : '' }}">EKG</a>
 </div>
+@if(Session::get('nm_sps') == '-')         
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('edukasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/edukasi') ? 'active' : '' }}">Edukasi</a>
+  </div>   
+@endif
 {{-- <div class="col-sm-2 pt-2">
   <a href="{{ route('formri-penanganandokter', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/penanganandokter') ? 'active' : '' }}">Penanganan Dokter</a>
 </div> --}}
