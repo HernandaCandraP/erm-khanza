@@ -72,8 +72,8 @@
                       </div>
                     </div>
 
-                    cek pm
-                    {{$pem_persetujuan->no_pernyataan}}
+                    {{-- cek pm
+                    {{$pem_persetujuan->no_pernyataan}} --}}
                   </div>
 
                   <div>
