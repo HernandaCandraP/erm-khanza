@@ -17,7 +17,7 @@ class FormController extends Controller
             $enddate = date("Y-m-d", strtotime(substr($request->tanggal, -10)));
             $tanggalawal = date('d F Y', strtotime($date));
             $tanggalakhir = date('d F Y', strtotime($enddate));
-        }else{            
+        }else{
             $date = date('Y-m-d');
             $enddate = date('Y-m-d');
             $tanggalawal = date('d F Y', strtotime($date));
@@ -25,7 +25,7 @@ class FormController extends Controller
         }
 
         $username = Session::get('username');
-        
+
         $kdpoli = Session::get('getpoli');
         $awalmedispoli = collect();
 
@@ -141,10 +141,10 @@ class FormController extends Controller
         ->orderby('a.jam_reg', 'desc')->get();
 
         return view('form/list-rajal', [
-            'rujukaninternal' => $rujukaninternal, 
-            'pasienterakhir' => $pasienterakhir, 
-            'tanggalawal' => $tanggalawal, 
-            'tanggalakhir' => $tanggalakhir, 
+            'rujukaninternal' => $rujukaninternal,
+            'pasienterakhir' => $pasienterakhir,
+            'tanggalawal' => $tanggalawal,
+            'tanggalakhir' => $tanggalakhir,
         ]);
     }
 
@@ -159,7 +159,7 @@ class FormController extends Controller
             ->leftJoin('rujukan_internal_poli as int', function($leftJoin)use($kd_dokter)
             {
                 $leftJoin->on('a.no_rawat', '=', 'int.no_rawat');
-                $leftJoin->on(DB::raw('int.kd_dokter'), '=', DB::raw("'".$kd_dokter."'"));    
+                $leftJoin->on(DB::raw('int.kd_dokter'), '=', DB::raw("'".$kd_dokter."'"));
             })
             ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('a.no_rawat', $request->no_rawat)->get();
         $no_rawat = $request->no_rawat;
@@ -213,7 +213,7 @@ class FormController extends Controller
 
             // ambil riwayat alergi
             $sekuel = new Sekuel();
-            $data->alergi = $sekuel->getAlergi($request->no_rawat);            
+            $data->alergi = $sekuel->getAlergi($request->no_rawat);
 
             // dd($alergi, $riwayatalergi);
             $data->nip = $kd_dokter;
@@ -225,12 +225,12 @@ class FormController extends Controller
             ->where('no_rkm_medis', $detailpasien[0]->no_rkm_medis)
             ->where('kd_poli','!=','IGDK')
             ->orderby('tgl_registrasi', 'DESC')->limit(10)->get();
-    
+
         $arraylistnorawat = [];
         foreach ($listnorawat as $key => $value) {
             array_push($arraylistnorawat, $value->no_rawat);
-        }         
-        
+        }
+
         // ambil seluruh riwayat resep
         $datalistnorawatlengkap = DB::table('resep_obat as ro')->select('ro.no_resep', 'ro.no_rawat', 'ro.status', 'rd.*', 'db.nama_brng', 'db.letak_barang', 'db.ralan', 'gb.stok')
             ->join('resep_dokter as rd', 'rd.no_resep','=', 'ro.no_resep')
@@ -268,7 +268,7 @@ class FormController extends Controller
 
         $jnsperawatanlab = DB::table('jns_perawatan_lab as a')->select('a.kd_jenis_prw', 'a.nm_perawatan', 'a.total_byr', 'b.Pemeriksaan', 'b.id_template')->leftjoin('template_laboratorium as b', 'b.kd_jenis_prw', '=', 'a.kd_jenis_prw')->where('status', '1')->get();
         $jnsperawatanrad = DB::table('jns_perawatan_radiologi as a')->select('a.kd_jenis_prw', 'a.nm_perawatan', 'a.total_byr')->where('status', '1')->get();
-                
+
         // $jnspenyakit = DB::table('penyakit as p')->select('p.kd_penyakit', 'p.nm_penyakit')->orderby('kd_penyakit', 'ASC')->get();
         $metoderacik = DB::table('metode_racik as mr')->select('mr.*')->get();
         $dataperformula = DB::table('formula_obat as fo')->select('fo.kode_formula', DB::raw('count(*) as total'))
@@ -313,7 +313,7 @@ class FormController extends Controller
             ->leftJoin('rujukan_internal_poli as int', function($leftJoin)use($kd_dokter)
             {
                 $leftJoin->on('a.no_rawat', '=', 'int.no_rawat');
-                $leftJoin->on(DB::raw('int.kd_dokter'), '=', DB::raw("'".$kd_dokter."'"));    
+                $leftJoin->on(DB::raw('int.kd_dokter'), '=', DB::raw("'".$kd_dokter."'"));
             })
             ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('a.no_rawat', $request->no_rawat)->get();
         $no_rawat = $request->no_rawat;
@@ -374,12 +374,12 @@ class FormController extends Controller
             ->where('no_rkm_medis', $detailpasien[0]->no_rkm_medis)
             ->where('kd_poli', $kdpoli)
             ->orderby('tgl_registrasi', 'DESC')->limit(10)->get();
-    
+
         $arraylistnorawat = [];
         foreach ($listnorawat as $key => $value) {
             array_push($arraylistnorawat, $value->no_rawat);
-        }         
-        
+        }
+
         // ambil seluruh riwayat resep
         $datalistnorawatlengkap = DB::table('resep_obat as ro')->select('ro.no_resep', 'ro.no_rawat', 'ro.status', 'rd.*', 'db.nama_brng', 'db.ralan', 'gb.stok')
             ->join('resep_dokter as rd', 'rd.no_resep','=', 'ro.no_resep')
@@ -422,12 +422,12 @@ class FormController extends Controller
             ->leftjoin('jns_perawatan_radiologi as jpr', 'jpr.kd_jenis_prw', '=', 'pr.kd_jenis_prw')
             ->where('pr.no_rawat', $request->no_rawat)
             ->orderBy('jpr.nm_perawatan', 'DESC')
-            ->groupBy('pr.kd_jenis_prw') 
+            ->groupBy('pr.kd_jenis_prw')
             ->get();
-        
+
         // Bacaan Rad
         $bacaanrad = DB::table('hasil_radiologi')->where('no_rawat', $request->no_rawat)->orderBy('tgl_periksa', 'DESC')->get();
-        
+
         $getgambar = DB::table('gambar_radiologi')->where('no_rawat', $request->no_rawat)->orderBy('tgl_periksa', 'DESC')->get();
 
         $gambarrad = [];
@@ -442,9 +442,9 @@ class FormController extends Controller
             ->leftjoin('jns_perawatan_lab as jpl', 'jpl.kd_jenis_prw', '=', 'pl.kd_jenis_prw')
             ->where('pl.no_rawat', $request->no_rawat)
             ->orderBy('jpl.nm_perawatan', 'DESC')
-            ->groupBy('pl.kd_jenis_prw') 
+            ->groupBy('pl.kd_jenis_prw')
             ->get();
-        
+
         // bacaan lab
         $bacaanlab =  DB::table('detail_periksa_lab as detail')->select('detail.*', 'jpl.nm_perawatan', 'b.pemeriksaan', 'b.satuan')
             ->leftjoin('jns_perawatan_lab as jpl', 'jpl.kd_jenis_prw', '=', 'detail.kd_jenis_prw')
@@ -459,21 +459,21 @@ class FormController extends Controller
             ->where('dpo.no_rawat', $request->no_rawat)
             ->orderBy('db.nama_brng', 'DESC')
             ->get();
-        
+
         // biaya penanganan dokter
         $biayapenanganandr = DB::table('rawat_jl_dr as dr')->select('dr.*', 'jns.nm_perawatan', DB::raw('count(*) as total'))
             ->leftjoin('jns_perawatan as jns', 'dr.kd_jenis_prw','=', 'jns.kd_jenis_prw')
             ->where('dr.no_rawat',  $request->no_rawat)
             ->orderBy('jns.nm_perawatan', 'DESC')
-            ->groupBy('jns.kd_jenis_prw') 
+            ->groupBy('jns.kd_jenis_prw')
             ->get();
-        
+
         // biaya penanganan perawat
         $biayapenangananpr = DB::table('rawat_jl_pr as pr')->select('pr.*', 'jns.nm_perawatan', DB::raw('count(*) as total'))
             ->leftjoin('jns_perawatan as jns', 'pr.kd_jenis_prw','=', 'jns.kd_jenis_prw')
             ->where('pr.no_rawat',  $request->no_rawat)
             ->orderBy('jns.nm_perawatan', 'DESC')
-            ->groupBy('jns.kd_jenis_prw') 
+            ->groupBy('jns.kd_jenis_prw')
             ->get();
 
         // biaya administrasi
@@ -508,7 +508,7 @@ class FormController extends Controller
         }
 
         $hargatotal += $detailpasien[0]->biaya_reg;
-        
+
         // dd($bacaanlab, $hargatotal);
 
         return view('form/rincianbiaya', [
@@ -567,8 +567,8 @@ class FormController extends Controller
         ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         return view('form/rjawalmedisparu', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -617,8 +617,8 @@ class FormController extends Controller
         ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         return view('form/rjawalmedisbedah', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -661,8 +661,8 @@ class FormController extends Controller
                 $penilaianralanobsgyn->his = $ambilttv->his;
                 $penilaianralanobsgyn->djj = $ambilttv->bjj;
             }
-        }     
-        
+        }
+
         $jnsperawatanlab = DB::table('jns_perawatan_lab as a')->select('a.kd_jenis_prw', 'a.nm_perawatan', 'b.Pemeriksaan', 'b.id_template')->leftjoin('template_laboratorium as b', 'b.kd_jenis_prw', '=', 'a.kd_jenis_prw')->where('status', '1')->get();
         $jnsperawatanrad = DB::table('jns_perawatan_radiologi as a')->select('a.kd_jenis_prw', 'a.nm_perawatan')->where('status', '1')->get();
         $resepdokter = DB::table('databarang as db')->select('db.kode_brng', 'db.nama_brng', 'db.ralan', 'db.letak_barang','jenis.nama', 'db.kode_sat', 'gudangbarang.stok')
@@ -672,8 +672,8 @@ class FormController extends Controller
             ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         return view('form/rjawalmedisobsgyn', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -719,10 +719,10 @@ class FormController extends Controller
         ->join('gudangbarang', 'gudangbarang.kode_brng','=', 'db.kode_brng')
         ->where('db.status', '=', '1')->where('gudangbarang.stok', '>', '0')
         ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
-        
+
         return view('form/rjawalmedissyaraf', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -770,10 +770,10 @@ class FormController extends Controller
             ->join('gudangbarang', 'gudangbarang.kode_brng','=', 'db.kode_brng')
             ->where('db.status', '=', '1')->where('gudangbarang.stok', '>', '0')
             ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
-            
+
         return view('form/rjawalmedisanak', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -821,8 +821,8 @@ class FormController extends Controller
         ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         return view('form/rjawalmedismata', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -873,8 +873,8 @@ class FormController extends Controller
         ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         return view('form/rjawalmedisdalam', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -925,11 +925,11 @@ class FormController extends Controller
         ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         $sekuel = new Sekuel();
-        $penilaianmedisralan->alergi = $sekuel->getAlergi($request->no_rawat);    
+        $penilaianmedisralan->alergi = $sekuel->getAlergi($request->no_rawat);
 
         return view('form/rjawalmedisjantung', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -979,12 +979,12 @@ class FormController extends Controller
             ->groupby('gudangbarang.kode_brng')->orderby('db.nama_brng')->get();
 
         $sekuel = new Sekuel();
-        $getResep = $sekuel->getResep($detailpasien[0]->no_rkm_medis);      
+        $getResep = $sekuel->getResep($detailpasien[0]->no_rkm_medis);
         list($datalistnorawatlengkap, $datalistnorawatperresep) = $getResep;
 
         return view('form/rjawalmedisumum', [
-            'detailpasien' => $detailpasien, 
-            // 'listdokter' => $listdokter, 
+            'detailpasien' => $detailpasien,
+            // 'listdokter' => $listdokter,
             'jnsperawatanlab' => $jnsperawatanlab,
             'jnsperawatanrad' => $jnsperawatanrad,
             'resepdokter' => $resepdokter,
@@ -1012,7 +1012,7 @@ class FormController extends Controller
             ->where('no_rawat', $no_rawat)->get();
 
         return view('form/rjpenanganandokter', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'jnspenanganan' => $jnspenanganan,
             'getpenanganandr' => $getpenanganandr,
             'no_rawat' => $no_rawat
@@ -1034,7 +1034,7 @@ class FormController extends Controller
             ->where('dp.no_rawat', $no_rawat)->get();
 
         return view('form/rjdiagnosa', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'jnspenanganan' => $jnspenanganan,
             'diagnosapasien' => $diagnosapasien,
             'no_rawat' => $no_rawat
@@ -1046,7 +1046,7 @@ class FormController extends Controller
          $kd_dokter = Session::get('username');
          $kdpoli = Session::get('getpoli');
          $nmpoli = Session::get('nmpoli');
- 
+
          $detailpasien = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur')->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('no_rawat', $request->no_rawat)->get();
          $no_rawat = $request->no_rawat;
 
@@ -1100,15 +1100,15 @@ class FormController extends Controller
                 // ambil data dari awal medis
                 $dataresume->keluhan_utama = $cekawalmedispoli->keluhan_utama ?? '';
                 if($cekawalmedispoli->kesadaran ?? null){
-                    $dataresume->jalannya_penyakit = 
-                    "Riwayat penyakit: " . $cekawalmedispoli->rps ." , \r\nSuhu: " . $cekawalmedispoli->suhu." °C, Tensi: " . $cekawalmedispoli->td." mmHg, Nadi: " . 
+                    $dataresume->jalannya_penyakit =
+                    "Riwayat penyakit: " . $cekawalmedispoli->rps ." , \r\nSuhu: " . $cekawalmedispoli->suhu." °C, Tensi: " . $cekawalmedispoli->td." mmHg, Nadi: " .
                         $cekawalmedispoli->nadi." x/mnt, Respirasi: " . $cekawalmedispoli->rr." /mnt, \r\nKesadaran: " .  $cekawalmedispoli->kesadaran;
                 }else{
-                    $dataresume->jalannya_penyakit = 
-                    "Riwayat penyakit: " . $cekawalmedispoli->rps ." , \r\nSuhu: " . $cekawalmedispoli->suhu." °C, Tensi: " . $cekawalmedispoli->td." mmHg, Nadi: " . 
+                    $dataresume->jalannya_penyakit =
+                    "Riwayat penyakit: " . $cekawalmedispoli->rps ." , \r\nSuhu: " . $cekawalmedispoli->suhu." °C, Tensi: " . $cekawalmedispoli->td." mmHg, Nadi: " .
                         $cekawalmedispoli->nadi." x/mnt, Respirasi: " . $cekawalmedispoli->rr." /mnt";
                 }
-                
+
 
                 if($cekawalmedispoli->diagnosis ?? ''){
                     $diagnosa = explode("\n", $cekawalmedispoli->diagnosis);
@@ -1128,10 +1128,10 @@ class FormController extends Controller
 
                 if($cekawalmedispoli){
                     $dataresume->keluhan_utama = $cekawalmedispoli->keluhan;
-                    $dataresume->jalannya_penyakit = "Pemeriksaan: " . $cekawalmedispoli->pemeriksaan . 
-                            "\r\nSuhu: " . $cekawalmedispoli->suhu_tubuh." °C, Tensi: " . $cekawalmedispoli->tensi." mmHg, Nadi: " . 
-                            $cekawalmedispoli->nadi." x/mnt, Respirasi: " . $cekawalmedispoli->respirasi." /mnt, spO2: " . 
-                            $cekawalmedispoli->spo2." x/mnt, GCS: " . $cekawalmedispoli->gcs." x/mnt, \r\nKesadaran: " . 
+                    $dataresume->jalannya_penyakit = "Pemeriksaan: " . $cekawalmedispoli->pemeriksaan .
+                            "\r\nSuhu: " . $cekawalmedispoli->suhu_tubuh." °C, Tensi: " . $cekawalmedispoli->tensi." mmHg, Nadi: " .
+                            $cekawalmedispoli->nadi." x/mnt, Respirasi: " . $cekawalmedispoli->respirasi." /mnt, spO2: " .
+                            $cekawalmedispoli->spo2." x/mnt, GCS: " . $cekawalmedispoli->gcs." x/mnt, \r\nKesadaran: " .
                             $cekawalmedispoli->kesadaran;
 
                     if($cekawalmedispoli->penilaian ?? ''){
@@ -1156,7 +1156,7 @@ class FormController extends Controller
                 ->join('jns_perawatan_radiologi as jpr', 'jpr.kd_jenis_prw','=', 'ppr.kd_jenis_prw')
                 ->where('pr.no_rawat', $request->no_rawat)
                 ->get();
-            
+
             // cek diagnosa pasien yang telah dimasukkan
             $cekdiagnosa = DB::table('diagnosa_pasien as dp')->select('dp.*', 'p.nm_penyakit')
                 ->join('penyakit as p', 'p.kd_penyakit','=', 'dp.kd_penyakit')
@@ -1191,10 +1191,10 @@ class FormController extends Controller
             // cek jika awalmedis bedah terisi maka keluhan utama ditampilkan dari awal medis bedah
             // if($cekawalmedisbedah){
             //     $dataresume->keluhan_utama = $cekawalmedisbedah->keluhan_utama ?? '';
-            //     $dataresume->jalannya_penyakit = 
+            //     $dataresume->jalannya_penyakit =
             //     "Pemeriksaan: " . $cekawalmedisbedah->rps ." , ". $cekawalmedisbedah->ket_lokalis .
-            //             "\r\nSuhu: " . $cekawalmedisbedah->suhu." °C, Tensi: " . $cekawalmedisbedah->td." mmHg, Nadi: " . 
-            //             $cekawalmedisbedah->nadi." x/mnt, Respirasi: " . $cekawalmedisbedah->rr." /mnt, GCS: " . 
+            //             "\r\nSuhu: " . $cekawalmedisbedah->suhu." °C, Tensi: " . $cekawalmedisbedah->td." mmHg, Nadi: " .
+            //             $cekawalmedisbedah->nadi." x/mnt, Respirasi: " . $cekawalmedisbedah->rr." /mnt, GCS: " .
             //             $cekawalmedisbedah->gcs." x/mnt, \r\nKesadaran: " .  $cekawalmedisbedah->kesadaran;
             // }
             // elseif($cekawalmedisdalam){
@@ -1203,10 +1203,10 @@ class FormController extends Controller
             // }
             // elseif($keluhanutama){
             //     $dataresume->keluhan_utama = $keluhanutama->keluhan;
-            //     $dataresume->jalannya_penyakit = "Pemeriksaan: " . $keluhanutama->pemeriksaan . 
-            //             "\r\nSuhu: " . $keluhanutama->suhu_tubuh." °C, Tensi: " . $keluhanutama->tensi." mmHg, Nadi: " . 
-            //             $keluhanutama->nadi." x/mnt, Respirasi: " . $keluhanutama->respirasi." /mnt, spO2: " . 
-            //             $keluhanutama->spo2." x/mnt, GCS: " . $keluhanutama->gcs." x/mnt, \r\nKesadaran: " . 
+            //     $dataresume->jalannya_penyakit = "Pemeriksaan: " . $keluhanutama->pemeriksaan .
+            //             "\r\nSuhu: " . $keluhanutama->suhu_tubuh." °C, Tensi: " . $keluhanutama->tensi." mmHg, Nadi: " .
+            //             $keluhanutama->nadi." x/mnt, Respirasi: " . $keluhanutama->respirasi." /mnt, spO2: " .
+            //             $keluhanutama->spo2." x/mnt, GCS: " . $keluhanutama->gcs." x/mnt, \r\nKesadaran: " .
             //             $keluhanutama->kesadaran;
             // }
             // else{
@@ -1214,7 +1214,7 @@ class FormController extends Controller
             //     $dataresume->jalannya_penyakit = '';
             // }
 
-            // cek diagnosa 
+            // cek diagnosa
             if($cekdiagnosa->isNotEmpty()){
                 if (isset($cekdiagnosa[0])) {
                     $dataresume->diagnosa_utama = $cekdiagnosa[0]->nm_penyakit;
@@ -1236,7 +1236,7 @@ class FormController extends Controller
                 //     $dataresume->diagnosa_sekunder2 = $diagnosa[2] ?? "";
                 //     $dataresume->diagnosa_sekunder3 = $diagnosa[3] ?? "";
                 //     $dataresume->diagnosa_sekunder4 = $diagnosa[4] ?? "";
-                    
+
                 //     $dataresume->prosedur_utama = $cekawalmedisbedah->tindakan;
                 // }
                 // if($cekawalmedisdalam->diagnosis ?? ''){
@@ -1246,7 +1246,7 @@ class FormController extends Controller
                 //     $dataresume->diagnosa_sekunder2 = $diagnosa[2] ?? "";
                 //     $dataresume->diagnosa_sekunder3 = $diagnosa[3] ?? "";
                 //     $dataresume->diagnosa_sekunder4 = $diagnosa[4] ?? "";
-                    
+
                 //     $dataresume->prosedur_utama = $cekawalmedisdalam->tindakan;
                 // }
                 // elseif($keluhanutama->penilaian ?? ''){
@@ -1270,7 +1270,7 @@ class FormController extends Controller
 
         //  dd($dataresume);
          return view('form/resume', [
-             'detailpasien' => $detailpasien, 
+             'detailpasien' => $detailpasien,
              'dataresume' => $dataresume,
              'no_rawat' => $no_rawat,
              'cekriwayatresume' => $cekriwayatresume
@@ -1298,7 +1298,7 @@ class FormController extends Controller
             $pem_ekg->nama = Auth::guard('pegawai')->user()->nama;
         }
         return view('form/pemeriksaanekg', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'pem_ekg' => $pem_ekg,
             'cekriwayatekg' => $cekriwayatekg,
             'no_rawat' => $no_rawat
@@ -1326,7 +1326,7 @@ class FormController extends Controller
             $pem_usg->nama = Auth::guard('pegawai')->user()->nama;
         }
         return view('form/pemeriksaanusg', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'pem_usg' => $pem_usg,
             'cekriwayatusg' => $cekriwayatusg,
             'no_rawat' => $no_rawat
@@ -1356,24 +1356,24 @@ class FormController extends Controller
                 ->where('no_rawat', $request->no_rawat)
                 ->where('nip', $kd_dokter)
                 ->orderby('jam_rawat', 'DESC')->first();
-            
+
             if($keluhanutama == ''){
                 $request->session()->flash('error', "Dokter pengirim belum mengisi resume");
                 return redirect()->back();
             }
-            
+
             $penunjanglab = DB::table('permintaan_lab as pl')->select('jpl.nm_perawatan')
                 ->join('permintaan_pemeriksaan_lab as ppl', 'pl.noorder','=', 'ppl.noorder')
                 ->join('jns_perawatan_lab as jpl', 'jpl.kd_jenis_prw','=', 'ppl.kd_jenis_prw')
                 ->where('pl.no_rawat', $request->no_rawat)
                 ->get();
- 
+
             $penunjangrad = DB::table('permintaan_radiologi as pr')->select('jpr.nm_perawatan')
                 ->join('permintaan_pemeriksaan_radiologi as ppr', 'pr.noorder','=', 'ppr.noorder')
                 ->join('jns_perawatan_radiologi as jpr', 'jpr.kd_jenis_prw','=', 'ppr.kd_jenis_prw')
                 ->where('pr.no_rawat', $request->no_rawat)
                 ->get();
-            
+
             $listpenunjanglab= "";
             if($penunjanglab->isNotEmpty()){
                 $listpenunjanglab .= "Penunjang Laboratorium : ";
@@ -1381,7 +1381,7 @@ class FormController extends Controller
                     $listpenunjanglab .= $value->nm_perawatan . ", ";
                 }
             }
- 
+
             $listpenunjangrad= "";
             if($penunjangrad->isNotEmpty()){
                 // cek jika penunjang lab ada isi maka jalankan next line
@@ -1417,8 +1417,8 @@ class FormController extends Controller
         }
 
         return view('form/resumegabung', [
-            'detailpasien' => $detailpasien, 
-            'keluhanutama' => $keluhanutama, 
+            'detailpasien' => $detailpasien,
+            'keluhanutama' => $keluhanutama,
             'dataresume' => $dataresume,
             'no_rawat' => $no_rawat,
             'cekriwayatresume' => $cekriwayatresume
@@ -1436,7 +1436,7 @@ class FormController extends Controller
         $jnsperawatanlab = DB::table('jns_perawatan_lab as a')->select('a.kd_jenis_prw', 'a.nm_perawatan', 'b.Pemeriksaan', 'b.id_template')->leftjoin('template_laboratorium as b', 'b.kd_jenis_prw', '=', 'a.kd_jenis_prw')->where('status', '1')->get();
 
         return view('form/permintaanlab', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'jnsperawatanlab' => $jnsperawatanlab,
             'no_rawat' => $no_rawat
         ]);
@@ -1453,7 +1453,7 @@ class FormController extends Controller
         $jnsperawatanrad = DB::table('jns_perawatan_radiologi as a')->select('a.kd_jenis_prw', 'a.nm_perawatan')->where('status', '1')->get();
 
         return view('form/permintaanrad', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'jnsperawatanrad' => $jnsperawatanrad,
             'no_rawat' => $no_rawat
         ]);
@@ -1483,15 +1483,15 @@ class FormController extends Controller
         // dd($listresep);
 
             // dd($resepdokter);
-        // select databarang.kode_brng, databarang.nama_brng, databarang.letak_barang,jenis.nama, databarang.kode_sat, sum(gudangbarang.stok) as stok 
-        //               from databarang 
-		// 									inner join jenis on databarang.kdjns=jenis.kdjns 
-		// 									inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng 
-        //               where databarang.status='1' and gudangbarang.stok>0 group by gudangbarang.kode_brng order by databarang.nama_brng							
-											
+        // select databarang.kode_brng, databarang.nama_brng, databarang.letak_barang,jenis.nama, databarang.kode_sat, sum(gudangbarang.stok) as stok
+        //               from databarang
+		// 									inner join jenis on databarang.kdjns=jenis.kdjns
+		// 									inner join gudangbarang on databarang.kode_brng=gudangbarang.kode_brng
+        //               where databarang.status='1' and gudangbarang.stok>0 group by gudangbarang.kode_brng order by databarang.nama_brng
+
 
         return view('form/resepdokter', [
-            'detailpasien' => $detailpasien, 
+            'detailpasien' => $detailpasien,
             'resepdokter' => $resepdokter,
             'listresep' => $listresep,
             'no_rawat' => $no_rawat
@@ -1499,7 +1499,7 @@ class FormController extends Controller
     }
 
     public function create(Request $request)
-    {      
+    {
         // dd($request->all());
         if($request->niplama != $request->nip && $request->action == 'update'){
             if($request->tabel != 'DataResumeMedisPasienRawatJalan' && $request->tabel != 'DataResumeMedisPasienRawatJalanInternal'){
@@ -1512,7 +1512,7 @@ class FormController extends Controller
         }elseif($request->action == 'hapus'){
             return $this->delete($request);
         }
-        
+
         foreach ($request->all() as $i => $value) {
             // unset($request[$i]);
             if(!$request->filled($i)){
@@ -1524,9 +1524,9 @@ class FormController extends Controller
             $DataResumeMedisPasienRawatJalan = [
                 'no_rawat' => $request->no_rawat,
                 'kd_dokter' => $request->nip,
-                'keluhan_utama' => $request->keluhan_utama, 
+                'keluhan_utama' => $request->keluhan_utama,
                 'jalannya_penyakit' => $request->jalannya_penyakit,
-                'pemeriksaan_penunjang' => $request->pemeriksaan_penunjang, 
+                'pemeriksaan_penunjang' => $request->pemeriksaan_penunjang,
                 'hasil_laborat' => $request->hasil_laborat,
                 'diagnosa_utama' => $request->diagnosa_utama,
                 'kd_diagnosa_utama' => $request->kd_diagnosa_utama,
@@ -1554,9 +1554,9 @@ class FormController extends Controller
             $DataResumeMedisPasienRawatJalan = [
                 'no_rawat' => $request->no_rawat,
                 'kd_dokter' => $request->niplama,
-                'keluhan_utama' => $request->keluhan_utama ."\r\n". $request->keluhan_utama2, 
+                'keluhan_utama' => $request->keluhan_utama ."\r\n". $request->keluhan_utama2,
                 'jalannya_penyakit' => $request->jalannya_penyakit ."\r\n". $request->jalannya_penyakit2,
-                'pemeriksaan_penunjang' => $request->pemeriksaan_penunjang, 
+                'pemeriksaan_penunjang' => $request->pemeriksaan_penunjang,
                 'hasil_laborat' => $request->hasil_laborat,
                 'diagnosa_utama' => $request->diagnosa_utama,
                 'kd_diagnosa_utama' => $request->kd_diagnosa_utama,
@@ -1678,7 +1678,7 @@ class FormController extends Controller
             $request->terapi = $permintaan['terapi'];
             $request->lab = $permintaan['lab'];
             $request->rad = $permintaan['rad'];
-            
+
             $PenilaianAwalMedisRawatJalanSyaraf = [
                 'no_rawat' => $request->no_rawat,
                 'kd_dokter' => $request->nip,
@@ -1787,7 +1787,7 @@ class FormController extends Controller
             $permintaan = $this->permintan($request);
             $request->tata = $permintaan['terapi'] . ", ";
             $request->penunjang = $permintaan['lab'] . ", ". $permintaan['rad'];
-            
+
             $PenilaianAwalMedisRawatJalanAnak = [
                 'no_rawat' => $request->no_rawat,
                 'kd_dokter' => $request->nip,
@@ -2093,6 +2093,57 @@ class FormController extends Controller
             ];
             return $this->func_create($request, $HasilPemeriksaanUSG, 'hasil_pemeriksaan_usg', 'usg');
         }
+        elseif ($request->tabel == 'HasilPemeriksaanPersetujuan') {
+
+            $sekuel = new Sekuel();
+            $tanggal = Carbon::now()->toDateString();
+            // dd($request->no_pernyataan);
+            if($request->no_pernyataan === null || $request->no_pernyataan === "-") {
+                // dd(1);
+                $no_pernyataan = $sekuel->getnopermintaan('PM','persetujuan_penolakan_tindakan','no_pernyataan', $tanggal);
+                // dd($no_pernyataan);
+            } else {
+                // dd(2);
+                $no_pernyataan = $request->no_pernyataan;
+                // dd($no_pernyataan);
+            }
+            // dd($no_pernyataan);
+            // dd($request->saksi_perawat);
+            // dd($pem_persetujuan);
+
+            $HasilPemeriksaanPersetujuan = [
+                'no_pernyataan' => $no_pernyataan,
+
+                'no_rawat' => $request->no_rawat,
+                'tanggal' => $request->tanggal,
+                'kd_dokter' => $request->nip,
+
+                'diagnosa' => $request->diagnosa,
+                'indikasi_tindakan' => $request->indikasi_tindakan,
+                'tujuan' => $request->tujuan,
+                'komplikasi' => $request->komplikasi,
+                'alternatif_dan_risikonya' => $request->alternatif_dan_risikonya,
+                'biaya' => $request->biaya,
+                'tindakan' => $request->tindakan,
+                'tata_cara' => $request->tata_cara,
+                'risiko' => $request->risiko,
+                'prognosis' => $request->prognosis,
+                'lain_lain' => $request->lain_lain,
+
+                'hubungan_penerima_informasi' => $request->hubungan_penerima_informasi,
+                'alasan_diwakilkan_penerima_informasi' => $request->alasan_diwakilkan_penerima_informasi,
+                'penerima_informasi' => $request->penerima_informasi,
+                'alamat_penerima_informasi' => $request->alamat_penerima_informasi,
+                'tanggal_lahir_penerima_informasi' => $request->tanggal_lahir_penerima_informasi,
+                'jk_penerima_informasi' => $request->jk_penerima_informasi,
+                'no_hp' => $request->no_hp,
+                'umur_penerima_informasi' => $request->umur_penerima_informasi,
+
+                'nip' => $request->saksi_perawat
+            ];
+            // dd($HasilPemeriksaanPersetujuan);
+            return $this->func_create($request, $HasilPemeriksaanPersetujuan, 'persetujuan_penolakan_tindakan', 'persetujuan');
+        }
         elseif ($request->tabel == 'DataPemeriksaanRawatJalan') {
             // jika diagnosa terisi, cek no rawat sebelumnya apakah sudah ada diagnosa yang sama dengan diagnosa no rawat baru
             $status_penyakit = "Baru";
@@ -2116,7 +2167,7 @@ class FormController extends Controller
                 // menghapus diagnosa yang sama
                 $diagnosafilter = array_diff_key($request->diagnosa_utama, $duplicatediagnosa);
                 $diagnosafilter = array_values($diagnosafilter);
-                
+
                 // perulangan untuk menyimpan multiple select diagnosa
                 $isipenilaian = "";
                 foreach ($diagnosafilter as $key => $value) {
@@ -2502,7 +2553,7 @@ class FormController extends Controller
         if($request->jumlah != null || $request->resep){
             $request->tabel = 'ResepDokter';
             $this->create($request);
-            
+
             // Menambahkan obat ke terapi
             // $listResep = " \r\n";
             // foreach ($request->jumlah as $key => $value) {
@@ -2547,7 +2598,7 @@ class FormController extends Controller
         $data = date('Ymd', strtotime($tanggal));
         // dd($data);
         $noorder = DB::table('resep_obat')->where('no_resep',  'like', '%' . $data . '%')->orderby('no_resep', 'DESC');
-        
+
         if($noorder->count() == 0){
             $noorderResep = $data . sprintf("%04s", 1);
         }else{
@@ -2556,7 +2607,7 @@ class FormController extends Controller
 
         return $noorderResep;
     }
-    
+
     private function func_create(Request $request, $data, $namatabel, $route){
         // dd($request->all());
         DB::beginTransaction();
@@ -2567,10 +2618,10 @@ class FormController extends Controller
             // }else{
             //     DB::table($namatabel)->insert($data);
             // }
-            
+
             if($request->action == 'simpan'){
                 DB::table($namatabel)->insert($data);
-            }    
+            }
             elseif($request->action == 'update'){
                 $dataupdate = DB::table($namatabel)->where('no_rawat','=', $data['no_rawat']);
                 if($dataupdate->first() != null){
@@ -2600,8 +2651,8 @@ class FormController extends Controller
             return redirect()->route($route, ['no_rawat' => $request->no_rawat]);
 
         }catch(\Exception $e){
-            // dd($e);
-            DB::rollback(); 
+            dd($e);
+            DB::rollback();
             $request->session()->flash('error', 'Gagal Simpan, Sudah Ada Data Sebelumnya');
             return redirect()->back()->withInput();
         }
@@ -2610,7 +2661,7 @@ class FormController extends Controller
     public function listdata(Request $request){
         // dd($request->all());
 
-        if($request->tabel == 'DataPemeriksaanRawatJalan'){            
+        if($request->tabel == 'DataPemeriksaanRawatJalan'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('pemeriksaan_ralan as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2619,16 +2670,16 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listsoap', $data, 'Tidak Ada Riwayat Soap');
         }
-        if($request->tabel == 'DataKontrolRawatJalan'){   
+        if($request->tabel == 'DataKontrolRawatJalan'){
             $listnorawat = DB::table('reg_periksa')->select('no_rawat')
             ->where('no_rkm_medis', $request->no_rkm_medis)
             ->orderby('tgl_registrasi', 'DESC')->limit(20)->get();
-        
+
             $arraylistnorawat = [];
             foreach ($listnorawat as $key => $value) {
                 array_push($arraylistnorawat, $value->no_rawat);
-            }         
-            
+            }
+
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('pemeriksaan_ralan as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2642,9 +2693,9 @@ class FormController extends Controller
                 ->orderby('a.no_rawat', 'DESC')
                 ->where('bd.no_rawat', '!=', null)
                 ->whereIn('a.no_rawat', $arraylistnorawat)->get();
-                
+
             // dd($datamedis);
-    
+
             if($data->isEmpty()){
                 $request->session()->flash('error', 'Tidak Ada Riwayat Soap');
                 return redirect()->back();
@@ -2655,7 +2706,7 @@ class FormController extends Controller
                 ]);
             }
         }
-        elseif($request->tabel == 'DataResumeMedisPasienRawatJalan'){            
+        elseif($request->tabel == 'DataResumeMedisPasienRawatJalan'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('resume_pasien as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2664,7 +2715,7 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listresume', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanParu'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanParu'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_paru as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2674,7 +2725,7 @@ class FormController extends Controller
             // dd($data->get());
             return $this->func_listdata($request, 'form/listrjawalmedisparu', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanBedah'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanBedah'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_bedah as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2684,7 +2735,7 @@ class FormController extends Controller
             // dd($data->get());
             return $this->func_listdata($request, 'form/listrjawalmedisbedah', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanObsgyn'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanObsgyn'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_kandungan as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2694,7 +2745,7 @@ class FormController extends Controller
             // dd($data->get());
             return $this->func_listdata($request, 'form/listrjawalmedisobsgyn', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanSyaraf'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanSyaraf'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_neurologi as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2704,7 +2755,7 @@ class FormController extends Controller
             // dd($data->get());
             return $this->func_listdata($request, 'form/listrjawalmedissyaraf', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanAnak'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanAnak'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_anak as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2714,7 +2765,7 @@ class FormController extends Controller
             // dd($data->get());
             return $this->func_listdata($request, 'form/listrjawalmedisanak', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanMata'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanMata'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_mata as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2724,7 +2775,7 @@ class FormController extends Controller
             // dd($data->get());
             return $this->func_listdata($request, 'form/listrjawalmedismata', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanDalam'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanDalam'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_penyakit_dalam as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2733,7 +2784,7 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listrjawalmedisdalam', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanUmum'){     
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanUmum'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_igd as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2742,7 +2793,7 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listrjawalmedisumum', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanJantung'){            
+        elseif($request->tabel == 'PenilaianAwalMedisRawatJalanJantung'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('penilaian_medis_ralan_jantung as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2751,7 +2802,7 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listrjawalmedisjantung', $data, 'Tidak Ada Riwayat Resume');
         }
-        elseif($request->tabel == 'PemeriksaanEKG'){            
+        elseif($request->tabel == 'PemeriksaanEKG'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('hasil_pemeriksaan_ekg as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2760,7 +2811,7 @@ class FormController extends Controller
                 ->where('a.no_rawat', $request->no_rawat);
             return $this->func_listdata($request, 'form/listpemeriksaanekg', $data, 'Tidak Ada EKG');
         }
-        elseif($request->tabel == 'PemeriksaanUSG'){            
+        elseif($request->tabel == 'PemeriksaanUSG'){
             $data = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur', 'c.*', 'd.nama')
                 ->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')
                 ->join('hasil_pemeriksaan_usg as c', 'a.no_rawat','=', 'c.no_rawat')
@@ -2791,7 +2842,47 @@ class FormController extends Controller
     }
 
     public function persetujuan(Request $request){
-        dd(1);
+        // dd($request->all());
+        // get session nama & kode poli
+        $kd_dokter = Session::get('username');
+        $nmpoli = Session::get('nmpoli');
+        $cekriwayat_persetujuan = 0;
+
+        $detailpasien = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur')->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('no_rawat', $request->no_rawat)->get();
+        $no_rawat = $request->no_rawat;
+
+        if (DB::table('persetujuan_penolakan_tindakan')->where('no_rawat', '=', $no_rawat)->exists()) {
+            $cekriwayat_persetujuan = 1;
+            $pem_persetujuan = DB::table('persetujuan_penolakan_tindakan')->select('persetujuan_penolakan_tindakan.*', 'pegawai.nama')->where('no_rawat', '=',$no_rawat)->leftjoin('pegawai', 'pegawai.nik', 'persetujuan_penolakan_tindakan.kd_dokter')->first();
+        }else{
+            $pem_persetujuan = DB::table('persetujuan_penolakan_tindakan')->first();
+            foreach ($pem_persetujuan as $key => $value) {
+                $pem_persetujuan->$key = "";
+            }
+            $pem_persetujuan->kd_dokter = $kd_dokter;
+            $pem_persetujuan->nama = Auth::guard('pegawai')->user()->nama;
+        }
+
+        $saksi_perawat = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->get();
+        // dd($saksi_perawat);
+        // $old_saksi_perawat = DB::table('persetujuan_penolakan_tindakan')->first();
+        // $old_saksi_perawat = DB::table('petugas')->where('status', '1')->first();
+        // dd($old_saksi_perawat);
+        // $sekuel = new Sekuel();
+        // $tanggal = Carbon::now()->toDateString();
+        // $nopermintaan = $sekuel->getnopermintaan('PM','konsultasi_medik','no_permintaan', $tanggal);
+        // dd($nopermintaan);
+        // dd($pem_persetujuan->nip);
+
+        return view('form/pemeriksaan_persetujuan', [
+            'detailpasien' => $detailpasien,
+            'pem_persetujuan' => $pem_persetujuan,
+            'cekriwayat_persetujuan' => $cekriwayat_persetujuan,
+            'saksi_perawat' => $saksi_perawat,
+            // 'old_saksi_perawat' => $old_saksi_perawat,
+            // 'nopermintaan' => $nopermintaan,
+            'no_rawat' => $no_rawat
+        ]);
     }
 
     public function antrian(Request $request) {
@@ -2891,6 +2982,9 @@ class FormController extends Controller
         }
         elseif($request->tabel == 'HasilPemeriksaanUSG'){
             return $this->func_delete($request, 'hasil_pemeriksaan_usg', "false");
+        }
+        elseif($request->tabel == 'HasilPemeriksaanPersetujuan'){
+            return $this->func_delete($request, 'persetujuan_penolakan_tindakan', "false");
         }
         elseif($request->tabel == 'PenangananDokter'){
             // return $this->func_delete($request, 'rawat_jl_dr', "form-penanganandokter");

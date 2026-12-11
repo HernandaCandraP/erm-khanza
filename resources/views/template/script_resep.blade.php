@@ -23,30 +23,30 @@
     var cekKelengkapanObat = 1;
     var notif = "";
     $('#testing tr').each(function(i) {
-      var customerId = $(this).find(".select2-selection__rendered").text();  
+      var customerId = $(this).find(".select2-selection__rendered").text();
       var total = $(this).find('.total').val();
       // cek apakah ada isi pada kolom obat
       if(customerId){
         // cek apakah obat & total tidak kosong
         if(customerId && total && customerId != 'Pilih Obat'){
-          
-          // console.log( customerId ); 
-          // console.log( total ); 
 
-          var bagian = customerId.split("||"); 
+          // console.log( customerId );
+          // console.log( total );
+
+          var bagian = customerId.split("||");
           var bagianHarga = bagian[2].trim(); // Hasil: "Rp. 1100"
           var harga = bagianHarga.split("Rp.")[1].trim().replace(/,/g, ''); // Hasil: "1100"
 
-          namaobat = bagian[0].split("/"); 
+          namaobat = bagian[0].split("/");
           notif += namaobat[0].trim() +" ( "+ harga +" X "+ total +" ) = "+ commaSeparateNumber(harga*total) +"\n";
           totalHarga+= harga*total;
         }else{
           alert("Obat Belum Lengkap");
           cekKelengkapanObat = 0;
           return false;
-        }        
+        }
       }
-      
+
     });
     if(cekKelengkapanObat == 1){
       alert(notif+"\nTotal : "+ commaSeparateNumber(totalHarga));
@@ -62,7 +62,7 @@
     var index = str.substring(0, str.indexOf("#*#"));
     var collectdata = str.split("#*#")[1];
     collectdata= JSON.parse(collectdata)
-    
+
     collectdata.forEach(function(element){
       // console.log(element)
       if(element['no_resep'] == index){
@@ -113,7 +113,7 @@
     var collectdata = str.split("#*#")[1];
     collectdata= JSON.parse(collectdata)
     // console.log(collectdata);
-    
+
     collectdata.forEach(function(element){
       console.log(element, index)
       if(element['kode_formula'] == index){
@@ -146,7 +146,7 @@
       cekStok(this.value, resep.value, this.id);
     }
   });
-  
+
   $(document).ready(function() {
     myFunction();
   });
@@ -158,7 +158,7 @@
         url: "{{route('cekstokobat')}}",
         type: "GET",
         // masukkan request ke data
-        data:{jumlah, id, idinput}, 
+        data:{jumlah, id, idinput},
         dataType: "json",
         success: function (data) {
             // jika jumlah input melebihi stok
@@ -219,18 +219,18 @@
         // alert("data yang anda pilih"+data+"");
         var element = evt.params.data.element;
         var $element = $(element);
-        
-        window.setTimeout(function () {  
+
+        window.setTimeout(function () {
         if ($("select").find(":selected").length > 1) {
           var $second = $("select").find(":selected").eq(-2);
-          
+
           $element.detach();
           $second.after($element);
         } else {
           $element.detach();
           $("select").prepend($element);
         }
-        
+
         $("select").trigger("change");
         }, 1);
       });
@@ -240,7 +240,7 @@
           var element = evt.params.data.element;
           var $element = $(element);
         $
-        ("select").find(":selected").after($element); 
+        ("select").find(":selected").after($element);
         }
       });
   }
