@@ -166,3 +166,29 @@
     </div>
   </div>
 </div>
+
+
+<div class="modal fade modal-riwayat-berkas" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      @isset ($riwayatberkas)
+          <div class="row">
+            @foreach ($riwayatberkas as $no => $value)
+              <div class="col-sm-6">
+                <div class="row">
+                  <div class="col-4 text-right">No Rawat :</div>
+                  <div class="col-7">{{ $value->no_rawat }}</div>
+                  <div class="col-4 text-right">Nama :</div>
+                  <div class="col-7">{{ $value->nama }}</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                  <img src="{{$value->lokasi_file}}" class="img-fluid w-100"/><br>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      @endisset
+    </div>
+  </div>
+</div>

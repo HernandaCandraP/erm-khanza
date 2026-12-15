@@ -104,6 +104,22 @@ class Sekuel{
         return array($pasienrad, $hasilrad, $getgambar, $grouprad);
     }
 
+    public function riwayatberkas($no_rkm_medis){
+        $getberkas = DB::table('reg_periksa as r')->select('berkas.*', 'master.*')
+            ->leftjoin('berkas_digital_perawatan as berkas', 'berkas.no_rawat', '=', 'r.no_rawat')
+            ->leftjoin('master_berkas_digital as master', 'master.kode', '=', 'berkas.kode')
+            ->where('r.no_rkm_medis', $no_rkm_medis)
+            ->whereNotNull('berkas.no_rawat')
+            ->orderby('berkas.no_rawat', 'DESC')->get();
+
+        if($getberkas->isNotEmpty()){
+            foreach ($getberkas as $key => $value) {
+                $getberkas[$key]->lokasi_file = str_replace("simrs-rsba", "", env('APP_URL')) .'budiasih/berkasrawat/'. $value->lokasi_file;
+            }
+        }
+        return array($getberkas);
+    }
+
     public function riwayatekg($no_rawat){
         $riwayatekg = DB::table('hasil_pemeriksaan_ekg')->select('hasil_pemeriksaan_ekg.*', 'pegawai.nama')
             ->leftjoin('pegawai', 'pegawai.nik', 'hasil_pemeriksaan_ekg.kd_dokter')

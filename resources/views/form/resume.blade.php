@@ -156,31 +156,31 @@
                       <input type="text" name="kd_prosedur_utama" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_utama', $dataresume->kd_prosedur_utama) }}">
                     </div>
                   </div>
-                  <div class="form-group row" hidden>
-                    <label class="col-sm-2 col-form-label-sm">Prosedur Sekunder</label>
+                  <div class="form-group row">
+                    <label class="col-sm-2 col-form-label-sm">Tindakan Sekunder</label>
                     <div class="col-sm-8">
                       <input type="text" name="prosedur_sekunder" class="form-control form-control-sm" autocomplete="off" value="{{ old('prosedur_sekunder', $dataresume->prosedur_sekunder) }}">
                     </div>
                     <div class="col-sm-2">
-                      <input type="text" name="kd_prosedur_sekunder" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_sekunder', $dataresume->kd_prosedur_sekunder) }}" hidden>
+                      <input type="text" name="kd_prosedur_sekunder" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_sekunder', $dataresume->kd_prosedur_sekunder) }}">
                     </div>
                   </div>
-                  <div class="form-group row" hidden>
-                    <label class="col-sm-2 col-form-label-sm">Prosedur Sekunder 2</label>
+                  <div class="form-group row">
+                    <label class="col-sm-2 col-form-label-sm">Tindakan Sekunder 2</label>
                     <div class="col-sm-8">
                       <input type="text" name="prosedur_sekunder2" class="form-control form-control-sm" autocomplete="off" value="{{ old('prosedur_sekunder2', $dataresume->prosedur_sekunder2) }}">
                     </div>
                     <div class="col-sm-2">
-                      <input type="text" name="kd_prosedur_sekunder2" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_sekunder2', $dataresume->kd_prosedur_sekunder2) }}" hidden>
+                      <input type="text" name="kd_prosedur_sekunder2" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_sekunder2', $dataresume->kd_prosedur_sekunder2) }}">
                     </div>
                   </div>
-                  <div class="form-group row" hidden>
-                    <label class="col-sm-2 col-form-label-sm">Prosedur Sekunder 3</label>
+                  <div class="form-group row">
+                    <label class="col-sm-2 col-form-label-sm">Tindakan Sekunder 3</label>
                     <div class="col-sm-8">
                       <input type="text" name="prosedur_sekunder3" class="form-control form-control-sm" autocomplete="off" value="{{ old('prosedur_sekunder3', $dataresume->prosedur_sekunder3) }}">
                     </div>
                     <div class="col-sm-2">
-                      <input type="text" name="kd_prosedur_sekunder3" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_sekunder3', $dataresume->kd_prosedur_sekunder3) }}" hidden>
+                      <input type="text" name="kd_prosedur_sekunder3" class="form-control form-control-sm" autocomplete="off" value="{{ old('kd_prosedur_sekunder3', $dataresume->kd_prosedur_sekunder3) }}">
                     </div>
                   </div>
                   <div class="form-group row">

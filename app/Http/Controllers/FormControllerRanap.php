@@ -738,6 +738,7 @@ class FormControllerRanap extends Controller
             foreach ($edukasi as $key => $value) {
                 $edukasi->$key = "";
             }
+            $edukasi->materi_edukasi = "Penyakit, penyebab, tanda dan gejala \nKomplikasi yang mungkin terjadi \nHasil pemeriksaan \nRencana pengobatan, tindakan medis dan risikonya ";
             $edukasi->kd_dokter = $kd_dokter;
             $edukasi->nama = Auth::guard('pegawai')->user()->nama;
         // }

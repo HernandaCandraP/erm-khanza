@@ -282,6 +282,13 @@ class FormController extends Controller
             ->where('gb.kd_bangsal', 'AP')
             ->where('fo.kd_poli', $kdpoli)->get();
 
+
+        $sekuel = new Sekuel();
+        list($riwayatlab, $riwayatdelatillab) = $sekuel->riwayatlab($request->no_rawat);
+        list($pasienrad, $hasilrad, $getgambar, $grouprad) = $sekuel->riwayatrad($request->no_rawat);
+        list($riwayatekg) = $sekuel->riwayatekg($request->no_rawat);
+        list($riwayatberkas) = $sekuel->riwayatberkas($detailpasien[0]->no_rkm_medis);
+
         return view('form/soap', [
             'detailpasien' => $detailpasien,
             'data' => $data,
@@ -295,7 +302,15 @@ class FormController extends Controller
             'datalistnorawatlengkap' => $datalistnorawatlengkap,
             'metoderacik' => $metoderacik,
             'dataperformula' => $dataperformula,
-            'formula' => $formula
+            'formula' => $formula,
+            'riwayatlab' => $riwayatlab,
+            'riwayatdelatillab' => $riwayatdelatillab,
+            'pasienrad' => $pasienrad,
+            'getgambar' => $getgambar,
+            'hasilrad' => $hasilrad,
+            'grouprad' => $grouprad,
+            'riwayatekg' => $riwayatekg,
+            'riwayatberkas' => $riwayatberkas,
         ]);
     }
 
