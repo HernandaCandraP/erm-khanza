@@ -2144,6 +2144,32 @@ class FormController extends Controller
             // dd($HasilPemeriksaanPersetujuan);
             return $this->func_create($request, $HasilPemeriksaanPersetujuan, 'persetujuan_penolakan_tindakan', 'persetujuan');
         }
+        elseif ($request->tabel == 'HasilPemeriksaanSlitLamp') {
+            $HasilPemeriksaanSlitLamp = [
+                'no_rawat' => $request->no_rawat,
+                'tanggal' => $request->tanggal,
+                'kd_dokter' => $request->nip,
+
+                'diagnosa_klinis' => $request->diagnosa_klinis,
+                'kiriman_dari' => $request->kiriman_dari,
+                'hasil_pemeriksaan' => $request->hasil_pemeriksaan,
+            ];
+            // dd($HasilPemeriksaanSlitLamp);
+            return $this->func_create($request, $HasilPemeriksaanSlitLamp, 'hasil_pemeriksaan_slit_lamp', 'slit-lamp');
+        }
+        elseif ($request->tabel == 'HasilPemeriksaanOCT') {
+            $HasilPemeriksaanOCT = [
+                'no_rawat' => $request->no_rawat,
+                'tanggal' => $request->tanggal,
+                'kd_dokter' => $request->nip,
+
+                'diagnosa_klinis' => $request->diagnosa_klinis,
+                'kiriman_dari' => $request->kiriman_dari,
+                'hasil_pemeriksaan' => $request->hasil_pemeriksaan,
+            ];
+            // dd($HasilPemeriksaanOCT);
+            return $this->func_create($request, $HasilPemeriksaanOCT, 'hasil_pemeriksaan_oct', 'oct');
+        }
         elseif ($request->tabel == 'DataPemeriksaanRawatJalan') {
             // jika diagnosa terisi, cek no rawat sebelumnya apakah sudah ada diagnosa yang sama dengan diagnosa no rawat baru
             $status_penyakit = "Baru";
@@ -2885,6 +2911,65 @@ class FormController extends Controller
         ]);
     }
 
+    public function slit_lamp(Request $request){
+        // dd($request->all());
+        // get session nama & kode poli
+        $kd_dokter = Session::get('username');
+        $nmpoli = Session::get('nmpoli');
+        $cekriwayat_slitlamp = 0;
+
+        $detailpasien = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur')->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('no_rawat', $request->no_rawat)->get();
+        $no_rawat = $request->no_rawat;
+
+        if (DB::table('hasil_pemeriksaan_slit_lamp')->where('no_rawat', '=', $no_rawat)->exists()) {
+            $cekriwayat_slitlamp = 1;
+            $pem_periksa = DB::table('hasil_pemeriksaan_slit_lamp')->select('hasil_pemeriksaan_slit_lamp.*', 'pegawai.nama')->where('no_rawat', '=',$no_rawat)->leftjoin('pegawai', 'pegawai.nik', 'hasil_pemeriksaan_slit_lamp.kd_dokter')->first();
+        } else {
+            $pem_periksa = DB::table('hasil_pemeriksaan_slit_lamp')->first();
+            foreach ($pem_periksa as $key => $value) {
+                $pem_periksa->$key = "";
+            }
+            $pem_periksa->kd_dokter = $kd_dokter;
+            $pem_periksa->nama = Auth::guard('pegawai')->user()->nama;
+        }
+
+        return view('form/pemeriksaan_slitlamp', [
+            'detailpasien' => $detailpasien,
+            'pem_periksa' => $pem_periksa,
+            'cekriwayat_slitlamp' => $cekriwayat_slitlamp,
+            'no_rawat' => $no_rawat
+        ]);
+    }
+    public function oct(Request $request){
+        // dd($request->all());
+        // get session nama & kode poli
+        $kd_dokter = Session::get('username');
+        $nmpoli = Session::get('nmpoli');
+        $cekriwayat_oct = 0;
+
+        $detailpasien = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur')->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('no_rawat', $request->no_rawat)->get();
+        $no_rawat = $request->no_rawat;
+
+        if (DB::table('hasil_pemeriksaan_oct')->where('no_rawat', '=', $no_rawat)->exists()) {
+            $cekriwayat_oct = 1;
+            $pem_periksa = DB::table('hasil_pemeriksaan_oct')->select('hasil_pemeriksaan_oct.*', 'pegawai.nama')->where('no_rawat', '=',$no_rawat)->leftjoin('pegawai', 'pegawai.nik', 'hasil_pemeriksaan_oct.kd_dokter')->first();
+        } else {
+            $pem_periksa = DB::table('hasil_pemeriksaan_oct')->first();
+            foreach ($pem_periksa as $key => $value) {
+                $pem_periksa->$key = "";
+            }
+            $pem_periksa->kd_dokter = $kd_dokter;
+            $pem_periksa->nama = Auth::guard('pegawai')->user()->nama;
+        }
+
+        return view('form/pemeriksaan_oct', [
+            'detailpasien' => $detailpasien,
+            'pem_periksa' => $pem_periksa,
+            'cekriwayat_oct' => $cekriwayat_oct,
+            'no_rawat' => $no_rawat
+        ]);
+    }
+
     public function antrian(Request $request) {
         // Validasi data yang dikirim via AJAX
         $request->validate([
@@ -2985,6 +3070,12 @@ class FormController extends Controller
         }
         elseif($request->tabel == 'HasilPemeriksaanPersetujuan'){
             return $this->func_delete($request, 'persetujuan_penolakan_tindakan', "false");
+        }
+        elseif($request->tabel == 'HasilPemeriksaanSlitLamp'){
+            return $this->func_delete($request, 'hasil_pemeriksaan_slit_lamp', "false");
+        }
+        elseif($request->tabel == 'HasilPemeriksaanOCT'){
+            return $this->func_delete($request, 'hasil_pemeriksaan_oct', "false");
         }
         elseif($request->tabel == 'PenangananDokter'){
             // return $this->func_delete($request, 'rawat_jl_dr', "form-penanganandokter");

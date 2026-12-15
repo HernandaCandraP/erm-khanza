@@ -1,7 +1,7 @@
 
 <div class="col-sm-2 pt-2">
   <a href="{{ route('form-awalmedis'. strtolower(Session::get('nm_sps')), ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/awalmedis'. strtolower(Session::get('nm_sps'))) ? 'active' : '' }}">
-    Penilaian Awal Medis 
+    Penilaian Awal Medis
     @if(Session::get('nm_sps') == "-")
       IGD
     @else
@@ -23,6 +23,12 @@
 </div>
 <div class="col-sm-2 pt-2">
   <a href="{{ route('persetujuan', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/persetujuan') ? 'active' : '' }}">Persetujuan</a>
+</div>
+<div class="col-sm-2 pt-2">
+  <a href="{{ route('slit-lamp', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/slit_lamp') ? 'active' : '' }}">Pemeriksaan Slit Lamp</a>
+</div>
+<div class="col-sm-2 pt-2">
+  <a href="{{ route('oct', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/oct') ? 'active' : '' }}">Pemeriksaan OCT</a>
 </div>
 {{-- <div class="col-sm-2 pt-2">
   <a href="{{ route('form-resumegabung', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/resumegabung') ? 'active' : '' }}">Resume Rawat Gabung</a>
