@@ -53,7 +53,7 @@
 
 
                         </td>
-                    </tr> 
+                    </tr>
                     @endforeach
                   </tbody>
                 </table>
@@ -80,7 +80,7 @@
                     <tr>
                         <td>
                           {{$grouprad->tgl_periksa}} {{$grouprad->jam}}
-                            
+
                         </td>
                         <td>
                             @foreach ($pasienrad as $no => $pasienrad1)
@@ -106,7 +106,7 @@
                                 @endif
                             @endforeach
                         </td>
-                    </tr> 
+                    </tr>
                     @endforeach
                   </tbody>
                 </table>

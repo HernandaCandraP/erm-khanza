@@ -77,8 +77,44 @@
                   </div>
 
                   <div>
-                    <h4>Jenis Informasi</h4>
+                    <h4>
+                        Jenis Informasi
+                        {{-- <a href="{{ route('data-template', ['no_rawat' => $detailpasien[0]->no_rawat, 'tabel' => 'DataResumeMedisPasienRawatJalan']) }}" class="btn btn-warning btn-sm">Data Template</a> --}}
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#dataTemplate">
+                            Data Template
+                        </button>
+                    </h4>
                   </div>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="dataTemplate" tabindex="-1" role="dialog" aria-labelledby="dataTemplateTitle" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-scrollable" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="dataTemplateTitle">Data Template</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table class="table table-bordered table-striped">
+                                        <tbody>
+                                            @foreach ($dataTemplate as $dt)
+                                                <tr>
+                                                    <td hidden>{{$dt->kode_template}}</td>
+                                                    <td>{{$dt->diagnosa}}</td>
+                                                    <td style="width: 30%">
+                                                        <button type="button" class="btn btn-primary" onclick="pilih_template1_1('{{$dt->kode_template}}')">Pilih</button>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                   <div class="card card-primary card-outline">
                     <div class="card-body">
                       <div class="row">
@@ -86,27 +122,27 @@
                           <div class="row">
                             <div class="col-12 text-left">
                                 Diagnosa
-                                <textarea class="form-control" rows="2" name="diagnosa" style="width: 100%" autocomplete="off">{{ old('diagnosa', $pem_persetujuan->diagnosa) }}</textarea>
+                                <textarea class="form-control" id="diagnosa" rows="2" name="diagnosa" style="width: 100%" autocomplete="off">{{ old('diagnosa', $pem_persetujuan->diagnosa) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="diagnosa" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('diagnosa', $pem_persetujuan->diagnosa) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Indikasi Tindakan
-                                <textarea class="form-control" rows="2" name="indikasi_tindakan" style="width: 100%" autocomplete="off">{{ old('indikasi_tindakan', $pem_persetujuan->indikasi_tindakan) }}</textarea>
+                                <textarea class="form-control" id="indikasi_tindakan" rows="2" name="indikasi_tindakan" style="width: 100%" autocomplete="off">{{ old('indikasi_tindakan', $pem_persetujuan->indikasi_tindakan) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="irama" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('irama', $pem_persetujuan->irama) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Tujuan
-                                <textarea class="form-control" rows="2" name="tujuan" style="width: 100%" autocomplete="off">{{ old('tujuan', $pem_persetujuan->tujuan) }}</textarea>
+                                <textarea class="form-control" id="tujuan" rows="2" name="tujuan" style="width: 100%" autocomplete="off">{{ old('tujuan', $pem_persetujuan->tujuan) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="tujuan" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('tujuan', $pem_persetujuan->tujuan) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Komplikasi
-                                <textarea class="form-control" rows="2" name="komplikasi" style="width: 100%" autocomplete="off">{{ old('komplikasi', $pem_persetujuan->komplikasi) }}</textarea>
+                                <textarea class="form-control" id="komplikasi" rows="2" name="komplikasi" style="width: 100%" autocomplete="off">{{ old('komplikasi', $pem_persetujuan->komplikasi) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="axis" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('axis', $pem_persetujuan->axis) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Alternatif & Resikonya
-                                <textarea class="form-control" rows="2" name="alternatif_dan_risikonya" style="width: 100%" autocomplete="off">{{ old('alternatif_dan_risikonya', $pem_persetujuan->alternatif_dan_risikonya) }}</textarea>
+                                <textarea class="form-control" id="alternatif_dan_risikonya" rows="2" name="alternatif_dan_risikonya" style="width: 100%" autocomplete="off">{{ old('alternatif_dan_risikonya', $pem_persetujuan->alternatif_dan_risikonya) }}</textarea>
                             </div>
                             {{-- <div class="col-5">
                               <div class="form-group">
@@ -125,27 +161,27 @@
                           <div class="row">
                             <div class="col-12 text-left">
                                 Tindakan Kedokteran
-                                <textarea class="form-control" rows="2" name="tindakan" style="width: 100%" autocomplete="off">{{ old('tindakan', $pem_persetujuan->tindakan) }}</textarea>
+                                <textarea class="form-control" id="tindakan" rows="2" name="tindakan" style="width: 100%" autocomplete="off">{{ old('tindakan', $pem_persetujuan->tindakan) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="diagnosa_klinis" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('diagnosa_klinis', $pem_persetujuan->diagnosa_klinis) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Tata Cara
-                                <textarea class="form-control" rows="2" name="tata_cara" style="width: 100%" autocomplete="off">{{ old('tata_cara', $pem_persetujuan->tata_cara) }}</textarea>
+                                <textarea class="form-control" id="tata_cara" rows="2" name="tata_cara" style="width: 100%" autocomplete="off">{{ old('tata_cara', $pem_persetujuan->tata_cara) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="laju_jantung" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('laju_jantung', $pem_persetujuan->laju_jantung) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Risiko
-                                <textarea class="form-control" rows="2" name="risiko" style="width: 100%" autocomplete="off">{{ old('risiko', $pem_persetujuan->risiko) }}</textarea>
+                                <textarea class="form-control" id="risiko" rows="2" name="risiko" style="width: 100%" autocomplete="off">{{ old('risiko', $pem_persetujuan->risiko) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="intervalpr" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('intervalpr', $pem_persetujuan->intervalpr) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Prognosis
-                                <textarea class="form-control" rows="2" name="prognosis" style="width: 100%" autocomplete="off">{{ old('prognosis', $pem_persetujuan->prognosis) }}</textarea>
+                                <textarea class="form-control" id="prognosis" rows="2" name="prognosis" style="width: 100%" autocomplete="off">{{ old('prognosis', $pem_persetujuan->prognosis) }}</textarea>
                             </div>
                             {{-- <div class="col-9"><input type="text" name="kompleksqrs" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('kompleksqrs', $pem_persetujuan->kompleksqrs) }}"></div> --}}
                             <div class="w-100 pt-2"></div>
                             <div class="col-12 text-left">Lain-lain
-                                <textarea class="form-control" rows="2" name="lain_lain" style="width: 100%" autocomplete="off">{{ old('lain_lain', $pem_persetujuan->lain_lain) }}</textarea>
+                                <textarea class="form-control" id="lain_lain" rows="2" name="lain_lain" style="width: 100%" autocomplete="off">{{ old('lain_lain', $pem_persetujuan->lain_lain) }}</textarea>
                             </div>
                             {{-- <div class="col-5">
                               <div class="form-group">
@@ -380,6 +416,43 @@
         }
       });
   }
+
+    //script data template versi 1_1
+    function pilih_template1_1(kode_template) {
+        $.ajax({
+            url: '{{ route("ambil-template") }}',
+            type: 'GET',
+            data: { kode_template: kode_template },
+            dataType: 'json',
+            success: function(response) {
+                // fix response
+                if (!response.success || !response.data) {
+                    alert(response.message || 'Data template tidak ditemukan.');
+                    return;
+                }
+                const d = response.data;
+
+                // mengisi nilai input dengan data dari template
+                $('textarea[name="diagnosa"]').val(d.diagnosa ?? '');
+                $('textarea[name="indikasi_tindakan"]').val(d.indikasi_tindakan ?? '');
+                $('textarea[name="tujuan"]').val(d.tujuan ?? '');
+                $('textarea[name="komplikasi"]').val(d.komplikasi ?? '');
+                $('textarea[name="alternatif_dan_risikonya"]').val(d.alternatif_dan_risikonya ?? '');
+                $('textarea[name="tindakan"]').val(d.tindakan ?? '');
+                $('textarea[name="tata_cara"]').val(d.tata_cara ?? '');
+                $('textarea[name="risiko"]').val(d.risiko ?? '');
+                $('textarea[name="prognosis"]').val(d.prognosis ?? '');
+                $('textarea[name="lain_lain"]').val(d.lain_lain ?? '');
+                $('textarea[name="biaya"]').val(d.biaya ?? '');
+
+                // menutup modal setelah memilih template
+                $('#dataTemplate').modal('hide');
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX Error:', xhr.responseText || error);
+            }
+        });
+    }
 </script>
 </body>
 </html>

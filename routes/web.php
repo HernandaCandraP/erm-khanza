@@ -16,7 +16,7 @@
 // });
 // Route::get('/', 'TextMiningController@index')->name('welcome');
 Route::get('/', 'LoginController@index')->name('welcome');
-  
+
 
 // Route::get('/webcam', 'WebcamController@index');
 // Route::post('/webcam', 'WebcamController@store')->name('webcam.capture');
@@ -86,7 +86,7 @@ Route::group(['middleware' => ['auth:pegawai', 'is_admin']], function () {
 
     Route::get('/admin/kerusakan-all', 'PetugasController@kerusakan_all')->name('kerusakan.all');
     Route::post('/admin/kerusakan-all/{id}', 'PetugasController@update')->name('kerusakan-update-admin');
-    
+
     Route::match(array('GET','POST'),'/admin/pemesananobat', 'PegawaiController@pemesananobat')->name('pemesananobat');
     Route::match(array('GET','POST'),'/admin/formularacikan', 'PegawaiController@formularacikan')->name('formularacikan');
     // Route::post('/admin/hapusformula', 'LoginController@hapusformula')->name('hapusformula');
@@ -114,11 +114,11 @@ Route::group(['middleware' => ['auth:pegawai', 'is_admin']], function () {
     Route::match(array('GET','POST'),'erm/pengisian-farmasi', 'PengisianSimrsController@ermfarmasi')->name('simrs.farmasi');
     Route::match(array('GET','POST'),'erm/pengisian-gizi', 'PengisianSimrsController@ermgizi')->name('simrs.gizi');
     Route::match(array('GET','POST'),'erm/pengisian-operasi', 'PengisianSimrsController@ermoperasi')->name('simrs.operasi');
-    // upload data 
+    // upload data
     Route::match(array('GET','POST'),'/berkasdigital', 'PengisianSimrsController@berkasdigital')->name('simrs.berkasdigital');
     Route::match(array('GET','POST'),'/berkasdigitalsimpan', 'PengisianSimrsController@berkasdigitalsimpan')->name('simrs.berkasdigitalsimpan');
     Route::delete('/berkasdigitalhapus/{$id}', 'PengisianSimrsController@berkasdigitalhapus')->name('simrs.berkasdigitalhapus');
-    
+
 });
 
 // login dokter
@@ -129,7 +129,7 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
 
     Route::get('/apotek', 'ApotekController@apotek')->name('homeapotek');
 
-    Route::get('/pasien/ralan', 'PasienController@show')->name('pasien/ralan');    
+    Route::get('/pasien/ralan', 'PasienController@show')->name('pasien/ralan');
     Route::get('/form/soap', 'FormController@formsoap')->name('form-soap');
     Route::get('/form/listdata', 'FormController@listdata')->name('form/listdata');
     Route::post('/form/tambah', 'FormController@create')->name('form/tambah');
@@ -159,10 +159,12 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
     Route::get('/form/permintaanrad', 'FormController@permintaanrad')->name('form-permintaanrad');
     Route::get('/form/resep', 'FormController@rjresep')->name('form-resep');
     Route::get('/form/rincianbiaya', 'FormController@rincianbiaya')->name('form-rincianbiaya');
-    
+
     Route::get('/form/slit_lamp', 'FormController@slit_lamp')->name('slit-lamp');
     Route::get('/form/oct', 'FormController@oct')->name('oct');
     Route::get('/form/operasi', 'FormController@operasi')->name('operasi');
+
+    Route::get('/form/ambil_template', 'FormController@ambil_template')->name('ambil-template');
 
     // Menu Rawat Inap
     Route::match(array('GET','POST'),'/menu-ranap', 'FormControllerRanap@menuranap')->name('menu-ranap');

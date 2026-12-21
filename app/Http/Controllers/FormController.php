@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Session;
 use Auth;
@@ -2991,6 +2992,11 @@ class FormController extends Controller
         // dd($nopermintaan);
         // dd($pem_persetujuan->nip);
 
+        $dataTemplate = DB::table('template_persetujuan_penolakan_tindakan')->get();
+
+        // $dataTemplate2 = DB::table('template_persetujuan_penolakan_tindakan')->where('kode_template')->first();
+        // dd($dataTemplate2);
+
         return view('form/pemeriksaan_persetujuan', [
             'detailpasien' => $detailpasien,
             'pem_persetujuan' => $pem_persetujuan,
@@ -2998,7 +3004,38 @@ class FormController extends Controller
             'saksi_perawat' => $saksi_perawat,
             // 'old_saksi_perawat' => $old_saksi_perawat,
             // 'nopermintaan' => $nopermintaan,
-            'no_rawat' => $no_rawat
+            'no_rawat' => $no_rawat,
+            'dataTemplate' => $dataTemplate
+        ]);
+    }
+    //kontroller data template persetujuan
+    //versi 1
+    public function ambil_template(Request $request): JsonResponse {
+        $kodeTemplate = $request->query('kode_template');
+        $dataTemplate = DB::table('template_persetujuan_penolakan_tindakan')
+        ->where('kode_template', $kodeTemplate)
+        ->first();
+        if (!$dataTemplate) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Data template tidak ditemukan.',
+            ], 404);
+        }
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'diagnosa' => $dataTemplate->diagnosa,
+                'tindakan' => $dataTemplate->tindakan,
+                'indikasi_tindakan' => $dataTemplate->indikasi_tindakan,
+                'tata_cara' => $dataTemplate->tata_cara,
+                'tujuan' => $dataTemplate->tujuan,
+                'risiko' => $dataTemplate->risiko,
+                'komplikasi' => $dataTemplate->komplikasi,
+                'prognosis' => $dataTemplate->prognosis,
+                'alternatif_dan_risikonya' => $dataTemplate->alternatif_dan_risikonya,
+                'lain_lain' => $dataTemplate->lain_lain,
+                'biaya' => $dataTemplate->biaya
+            ]
         ]);
     }
 
