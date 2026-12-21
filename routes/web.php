@@ -162,6 +162,7 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
     
     Route::get('/form/slit_lamp', 'FormController@slit_lamp')->name('slit-lamp');
     Route::get('/form/oct', 'FormController@oct')->name('oct');
+    Route::get('/form/operasi', 'FormController@operasi')->name('operasi');
 
     // Menu Rawat Inap
     Route::match(array('GET','POST'),'/menu-ranap', 'FormControllerRanap@menuranap')->name('menu-ranap');

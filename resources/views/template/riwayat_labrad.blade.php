@@ -182,8 +182,23 @@
                   <div class="col-7">{{ $value->nama }}</div>
                 </div>
               </div>
-              <div class="col-sm-6">
-                  <img src="{{$value->lokasi_file}}" class="img-fluid w-100"/><br>
+              <div class="col-sm-6">               
+                  @php
+                      $ekstensi = strtolower(pathinfo($value->lokasi_file, PATHINFO_EXTENSION));
+                      // Mengubah path relatif menjadi URL publik Laravel
+                      $fileUrl = asset($value->lokasi_file); 
+                  @endphp
+
+                  @if($ekstensi === 'pdf')
+                      <div class="mb-2">
+                          <a href="{{ $fileUrl }}" target="_blank" class="btn btn-sm btn-primary">
+                              Buka / Download PDF
+                          </a>
+                      </div>
+                      <iframe src="{{ $fileUrl }}" class="w-100" style="height: 600px; border: 1px solid #ddd;"></iframe>
+                  @else
+                      <img src="{{ $fileUrl }}" class="img-fluid w-100" />
+                  @endif
               </div>
             @endforeach
           </div>
