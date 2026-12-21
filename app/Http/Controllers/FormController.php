@@ -2185,6 +2185,82 @@ class FormController extends Controller
             // dd($HasilPemeriksaanOCT);
             return $this->func_create($request, $HasilPemeriksaanOCT, 'hasil_pemeriksaan_oct', 'oct');
         }
+        elseif ($request->tabel == 'HasilPemeriksaanOperasi') {
+            $paket_operasi = DB::table('paket_operasi')->where('kode_paket', $request->kode_paket)->first();
+            $hasilPemeriksaanOperasi = [
+                'no_rawat' => $request->no_rawat,
+                'tgl_operasi' => $request->tanggal,
+                'jenis_anasthesi' => $request->jenis_anasthesi,
+                'kategori' => $request->kategori,
+                'operator1' => $request->operator1,
+                'operator2' => $request->operator2,
+                'operator3' => "-",
+                'asisten_operator1' => $request->asisten_operator1,
+                'asisten_operator2' => $request->asisten_operator2,
+                'asisten_operator3' => $request->asisten_operator3,
+                'instrumen' => $request->instrumen,
+                'dokter_anak' => "-",
+                'perawaat_resusitas' => $request->perawaat_resusitas,
+                'dokter_anestesi' => $request->dokter_anestesi,
+                'asisten_anestesi' => "-",
+                'asisten_anestesi2' => "-",
+                'bidan' => $request->bidan,
+                'bidan2' => "-",
+                'bidan3' => "-",
+                'perawat_luar' => "-",
+                'omloop' => "-",
+                'omloop2' => "-",
+                'omloop3' => "-",
+                'omloop4' => "-",
+                'omloop5' => "-",
+                'dokter_pjanak' => "-",
+                'dokter_umum' => "-",
+                'kode_paket' => $request->kode_paket,
+                'biayaoperator1' => $paket_operasi->operator1,
+                'biayaoperator2' => $paket_operasi->operator2,
+                'biayaoperator3' => $paket_operasi->operator3,
+                'biayaasisten_operator1' => $paket_operasi->asisten_operator1,
+                'biayaasisten_operator2' => $paket_operasi->asisten_operator2,
+                'biayaasisten_operator3' => $paket_operasi->asisten_operator3,
+                'biayainstrumen' => $paket_operasi->instrumen,
+                'biayadokter_anak' => $paket_operasi->dokter_anak,
+                'biayaperawaat_resusitas' => $paket_operasi->perawaat_resusitas,
+                'biayadokter_anestesi' => $paket_operasi->dokter_anestesi,
+                'biayaasisten_anestesi' => $paket_operasi->asisten_anestesi,
+                'biayaasisten_anestesi2' => $paket_operasi->asisten_anestesi2,
+                'biayabidan' => $paket_operasi->bidan,
+                'biayabidan2' => $paket_operasi->bidan2,
+                'biayabidan3' => $paket_operasi->bidan3,
+                'biayaperawat_luar' => $paket_operasi->perawat_luar,
+                'biayaalat' => $paket_operasi->alat,
+                'biayasewaok' => $paket_operasi->sewa_ok,
+                'akomodasi' => $paket_operasi->akomodasi,
+                'bagian_rs' => $paket_operasi->bagian_rs,
+                'biaya_omloop' => $paket_operasi->omloop,
+                'biaya_omloop2' => $paket_operasi->omloop2,
+                'biaya_omloop3' => $paket_operasi->omloop3,
+                'biaya_omloop4' => $paket_operasi->omloop4,
+                'biaya_omloop5' => $paket_operasi->omloop5,
+                'biayasarpras' => $paket_operasi->sarpras,
+                'biaya_dokter_pjanak' => $paket_operasi->dokter_pjanak,
+                'biaya_dokter_umum' => $paket_operasi->dokter_umum,
+                'status' => "Ralan"
+            ];
+
+            $hasilLaporanOperasi = [
+                'no_rawat' => $request->no_rawat,
+                'tanggal' => $request->tanggal,
+                'diagnosa_preop' => $request->diagnosa_preop,
+                'diagnosa_postop' => $request->diagnosa_postop,
+                'jaringan_dieksekusi' => $request->jaringan_dieksekusi,
+                'selesaioperasi' => $request->selesaioperasi,
+                'permintaan_pa' => $request->permintaan_pa,
+                'nomor_implan' => $request->nomor_implan,
+                'laporan_operasi' => $request->laporan_operasi
+            ];
+            $this->func_create($request, $hasilPemeriksaanOperasi, 'operasi', 'operasi');
+            return $this->func_create($request, $hasilLaporanOperasi, 'laporan_operasi', 'operasi');
+        }
         elseif ($request->tabel == 'DataPemeriksaanRawatJalan') {
             // jika diagnosa terisi, cek no rawat sebelumnya apakah sudah ada diagnosa yang sama dengan diagnosa no rawat baru
             $status_penyakit = "Baru";
@@ -2985,6 +3061,43 @@ class FormController extends Controller
         ]);
     }
 
+    public function operasi(Request $request){
+        $kd_dokter = Session::get('username');
+        $nmpoli = Session::get('nmpoli');
+
+        $detailpasien = DB::table('reg_periksa as a')->select('b.nm_pasien', 'b.no_rkm_medis','a.no_rawat', 'b.umur')->join('pasien as b', 'a.no_rkm_medis','=', 'b.no_rkm_medis')->where('no_rawat', $request->no_rawat)->get();
+        $no_rawat = $request->no_rawat;
+
+        if (DB::table('operasi')->where('no_rawat', '=', $no_rawat)->exists()) {
+            $pem_periksa = DB::table('operasi')->select('operasi.*')->where('no_rawat', '=',$no_rawat)->first();
+            $lap_op = DB::table('laporan_operasi')->select('laporan_operasi.*')->where('no_rawat', '=',$no_rawat)->first();
+        } else {
+            $pem_periksa = DB::table('operasi')->first();
+            foreach ($pem_periksa as $key => $value) {
+                $pem_periksa->$key = "";
+            }
+
+            $lap_op = DB::table('laporan_operasi')->first();
+            foreach ($lap_op as $key => $value) {
+                $lap_op->$key = "";
+            }
+        }
+
+        $dokter = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->get();
+        $perawat = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->get();
+        $paket_operasi = DB::table('paket_operasi')->where('status', '1')->orderby('nm_perawatan', 'ASC')->get();
+
+        return view('form/pemeriksaanoperasi', [
+            'detailpasien' => $detailpasien,
+            'pem_periksa' => $pem_periksa,
+            'dokter' => $dokter,
+            'perawat' => $perawat,
+            'lap_op' => $lap_op,
+            'paket_operasi' => $paket_operasi,
+            'no_rawat' => $no_rawat
+        ]);
+    }
+
     public function antrian(Request $request) {
         // Validasi data yang dikirim via AJAX
         $request->validate([
@@ -3091,6 +3204,18 @@ class FormController extends Controller
         }
         elseif($request->tabel == 'HasilPemeriksaanOCT'){
             return $this->func_delete($request, 'hasil_pemeriksaan_oct', "false");
+        }
+        elseif($request->tabel == 'hasilPemeriksaanOperasi'){
+            try{
+                DB::table('operasi')->where([['no_rawat','=', $request->no_rawat], ['tgl_operasi', '=',$request->tanggal]])->delete();
+                DB::table('laporan_operasi')->where([['no_rawat','=', $request->no_rawat], ['tanggal', '=',$request->tanggal]])->delete();
+
+                $request->session()->flash('warning', 'Data Berhasil Dihapus');
+                return redirect()->route('operasi', ['no_rawat' => $request->no_rawat]);
+            } catch (\Exception $e){
+                $request->session()->flash('error', 'Data Gagal Dihapus');
+                return redirect()->back();
+            }
         }
         elseif($request->tabel == 'PenangananDokter'){
             // return $this->func_delete($request, 'rawat_jl_dr', "form-penanganandokter");
