@@ -33,7 +33,7 @@
                     <div class="col-sm-6">
                       <div class="row">
                         <div class="col-5 text-right"><b>Nama</b></div>
-                        <div class="col-7">&nbsp; {{$detailpasien[0]->nm_pasien}}  
+                        <div class="col-7">&nbsp; {{$detailpasien[0]->nm_pasien}}
                           @if ($detailpasien[0]->internal)
                             <a href="{{ route('form-resumegabung', ['no_rawat' => $no_rawat]) }}" class="btn btn-danger btn-sm">Resume Internal</a>
                           @endif
@@ -88,70 +88,70 @@
                       </div>
                       <div class="form-inline pt-3"><b>Object : </b>
                         <textarea class="form-control form-control-sm" rows="2" name="pemeriksaan" autocomplete="off" style="width: 100%" required>{{ old('pemeriksaan', $data->pemeriksaan) }}</textarea>
-                        {{-- <div class="col-sm-10"> 
+                        {{-- <div class="col-sm-10">
                           <div class="form-inline">
                             <img src="{{asset($getimage)}}" class="mx-auto d-block"/><br>
                           </div>
                         </div> --}}
                       </div>
-                      <div class="row text-sm"> 
-                        <div class="col-sm-4"> 
+                      <div class="row text-sm">
+                        <div class="col-sm-4">
                           Suhu
                           <div class="input-group-append" >
                             <input type="text" name="suhu_tubuh" class="form-control form-control-sm" style="width: 80%" value="{{ old('suhu_tubuh', $data->suhu_tubuh) }}" required>
                             <span class="input-group-text text-sm">°C</span>
                           </div>
                         </div>
-                        <div class="col-sm-4"> 
+                        <div class="col-sm-4">
                           Tensi
                           <div class="input-group-append" >
                             <input type="text" name="tensi" class="form-control form-control-sm" style="width: 80%" value="{{ old('tensi', $data->tensi) }}" required>
                             <span class="input-group-text text-sm">mmHg</span>
                           </div>
                         </div>
-                        <div class="col-sm-3"> 
+                        <div class="col-sm-3">
                           Berat
                           <div class="input-group-append" >
                             <input type="text" name="berat" class="form-control form-control-sm" style="width: 80%" value="{{ old('berat', $data->berat) }}">
                             <span class="input-group-text text-sm">Kg</span>
                           </div>
                         </div>
-                        <div class="col-sm-3"> 
+                        <div class="col-sm-3">
                           TB
                           <div class="input-group-append" >
                             <input type="text" name="tinggi" class="form-control form-control-sm" style="width: 80%" value="{{ old('tinggi', $data->tinggi) }}">
                             <span class="input-group-text text-sm">cm</span>
                           </div>
                         </div>
-                        <div class="col-sm-3"> 
+                        <div class="col-sm-3">
                           RR
                           <div class="input-group-append" >
                             <input type="text" name="respirasi" class="form-control form-control-sm" style="width: 80%" value="{{ old('respirasi', $data->respirasi) }}" required>
                             <span class="input-group-text text-sm">/menit</span>
                           </div>
                         </div>
-                        <div class="col-sm-4"> 
+                        <div class="col-sm-4">
                           Nadi
                           <div class="input-group-append" >
                             <input type="text" name="nadi" class="form-control form-control-sm" style="width: 80%" value="{{ old('nadi', $data->nadi) }}" required>
                             <span class="input-group-text text-sm">x/menit</span>
                           </div>
                         </div>
-                        <div class="col-sm-4"> 
+                        <div class="col-sm-4">
                           SpO2
                           <div class="input-group-append" >
                             <input type="text" name="spo2" class="form-control form-control-sm" style="width: 80%" value="{{ old('spo2', $data->spo2) }}">
                             <span class="input-group-text text-sm">x/menit</span>
                           </div>
                         </div>
-                        <div class="col-sm-4"> 
+                        <div class="col-sm-4">
                           GCS (E, V, M)
                           <div class="input-group-append" >
                             <input type="text" name="gcs" class="form-control form-control-sm" style="width: 80%" value="{{ old('gcs', $data->gcs) }}">
                             <span class="input-group-text text-sm">x/menit</span>
                           </div>
                         </div>
-                        <div class="col-sm-4"> 
+                        <div class="col-sm-4">
                           Kesadaran&emsp;
                           <select class="form-control form-control-sm" name="kesadaran">
                             <option value="Compos Mentis" {{ old('kesadaran', $data->kesadaran) == 'Compos Mentis' ? 'selected':'' }}>Compos Mentis</option>
@@ -174,7 +174,7 @@
                         </div>
                       </div>
 
-                      
+
                       <div class="form-group row">
                         <div class="col-sm-6">
                           <button type="button" class="form-control btn btn-sm btn-primary" data-toggle="modal" data-target=".modal-riwayat-lab">Riwayat Laboratorium</button>
@@ -214,7 +214,7 @@
                         </div> --}}
                         <div class="select2-purple input-group col-md-12" style="width: 100%">
                           <select class="select2 form-control form-control-sm" multiple="multiple" name="diagnosa_utama[]" id="diagnosa_utama" data-placeholder="ICD - Diagnosa" data-dropdown-css-class="select2-purple">
-                            
+
                           </select>
                         </div>
                       </div>
@@ -222,7 +222,7 @@
                         <textarea class="form-control form-control-sm" rows="4" name="rtl" autocomplete="off" style="width: 100%">{{ old('rtl', $data->rtl) }}</textarea>
                           <table id="testing" class="table table-bordered table-striped text-sm">
                           </table>
-                          <div class="row text-sm"> 
+                          <div class="row text-sm">
                             <div class="col-sm-10">
                               <div type="text" class="form-control btn btn-warning btn-sm addmore">+ Tambah Obat Rawat Jalan</div>
                             </div>
@@ -244,7 +244,7 @@
                           </div>
                           <!-- /.card-header -->
                           <div class="card-body">
-                            <div class="form-group row text-sm"> 
+                            <div class="form-group row text-sm">
                               <div class="col-sm-6" hidden>
                                 No Racik
                                 <div class="input-group-append" >
@@ -312,12 +312,12 @@
                           </div>
                           <!-- /.card-header -->
                           <div class="card-body">
-                            <div class="form-group row text-sm"> 
-                              <div class="col-sm-12"> 
+                            <div class="form-group row text-sm">
+                              <div class="col-sm-12">
                                 <div class=" pt-2">Indikasi Pemeriksaan / Diagnosis Klinis
                                   <input type="text" name="diagnosa_klinisrad" class="form-control form-control-sm" autocomplete="off" style="width: 100%">
                                 </div>
-                                <div class="">Informasi Tambahan Permintaan Foto 
+                                <div class="">Informasi Tambahan Permintaan Foto
                                   <input type="text" name="informasi_tambahanrad" class="form-control form-control-sm" autocomplete="off" style="width: 100%">
                                 </div>
                               </div>
@@ -342,8 +342,8 @@
                           </div>
                           <!-- /.card-header -->
                           <div class="card-body">
-                            <div class="form-group row text-sm"> 
-                              <div class="col-sm-12"> 
+                            <div class="form-group row text-sm">
+                              <div class="col-sm-12">
                                 Indikasi / Klinis :  <input type="text" name="diagnosa_klinislab" class="form-control form-control-sm" autocomplete="off" style="width: 100%">
                               </div>
                               <div class="col-sm-12">
@@ -363,7 +363,7 @@
                         </div>
                         <!-- /.card -->
                       </div>
-                      <div class="form-inline pt-2" hidden>Evaluasi : 
+                      <div class="form-inline pt-2" hidden>Evaluasi :
                         <textarea class="form-control form-control-sm" rows="2" name="evaluasi" autocomplete="off" style="width: 100%">{{ old('evaluasi', $data->evaluasi) }}</textarea>
                       </div>
                     </div>
@@ -421,7 +421,7 @@
             <th>Nama Obat</th>
             <th>Jumlah</th>
             <th>Pakai</th>
-          </tr> 
+          </tr>
           @foreach ($datalistnorawatlengkap as $keylengkap => $valuelengkap)
             @if ($valuelengkap->no_resep == $value->no_resep)
             <tr>
