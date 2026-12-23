@@ -16,23 +16,30 @@
   <a href="{{ route('form-resume', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/resume') ? 'active' : '' }}">Resume</a>
 </div>
 <div class="col-sm-2 pt-2">
-  <a href="{{ route('ekg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/ekg') ? 'active' : '' }}">EKG</a>
-</div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('usg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/usg') ? 'active' : '' }}">USG</a>
+  <a href="{{ route('ekg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/ekg') ? 'active' : '' }}">EKG / CTG</a>
 </div>
 <div class="col-sm-2 pt-2">
   <a href="{{ route('persetujuan', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/persetujuan') ? 'active' : '' }}">Persetujuan</a>
 </div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('slit-lamp', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/slit_lamp') ? 'active' : '' }}">Pemeriksaan Slit Lamp</a>
-</div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('oct', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/oct') ? 'active' : '' }}">Pemeriksaan OCT</a>
-</div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('operasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/operasi') ? 'active' : '' }}">Laporan Operasi</a>
-</div>
+
+@if(Session::get('username') == '0058' || Session::get('username') == '0092' || Session::get('username') == '0084')         
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('operasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/operasi') ? 'active' : '' }}">Laporan Operasi</a>
+  </div>  
+@endif
+@if(Session::get('username') == '0092')         
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('slit-lamp', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/slit_lamp') ? 'active' : '' }}">Pemeriksaan Slit Lamp</a>
+  </div>
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('oct', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/oct') ? 'active' : '' }}">Pemeriksaan OCT</a>
+  </div>  
+@endif
+@if(Session::get('username') == '0100')         
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('usg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/usg') ? 'active' : '' }}">USG</a>
+  </div> 
+@endif
 {{-- <div class="col-sm-2 pt-2">
   <a href="{{ route('form-resumegabung', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('form/resumegabung') ? 'active' : '' }}">Resume Rawat Gabung</a>
 </div> --}}

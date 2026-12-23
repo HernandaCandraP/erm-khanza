@@ -2769,7 +2769,7 @@ class FormController extends Controller
             return redirect()->route($route, ['no_rawat' => $request->no_rawat]);
 
         }catch(\Exception $e){
-            dd($e);
+            // dd($e);
             DB::rollback();
             $request->session()->flash('error', 'Gagal Simpan, Sudah Ada Data Sebelumnya');
             return redirect()->back()->withInput();
