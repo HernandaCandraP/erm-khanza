@@ -187,6 +187,13 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
     Route::post('/menu-ranap/konsulmedik/simpan-jawaban', 'FormControllerRanap@simpanJawaban')->name('konsul.simpan');
     Route::post('/menu-ranap/verifikasi', 'FormControllerRanap@verifikasi')->name('verifikasi.update');
 
+    Route::get('/menu-ranap/usg', 'FormControllerRanap@ri_usg')->name('ranap-usg');
+    Route::get('/menu-ranap/persetujuan', 'FormControllerRanap@ri_persetujuan')->name('ranap-persetujuan');
+    Route::get('/menu-ranap/ambil_template', 'FormControllerRanap@ri_ambil_template')->name('ranap-ambil-template');
+    Route::get('/menu-ranap/slit_lamp', 'FormControllerRanap@ri_slit_lamp')->name('ranap-slit-lamp');
+    Route::get('/menu-ranap/oct', 'FormControllerRanap@ri_oct')->name('ranap-oct');
+    Route::get('/menu-ranap/operasi', 'FormControllerRanap@ri_operasi')->name('ranap-operasi');
+
     // Menu Radologi
     Route::match(array('GET','POST'),'/menu-radiologi', 'FormControllerRad@menuradiologi')->name('menu-radiologi');
     Route::get('/menu-radiologi/form', 'FormControllerRad@formradiologi')->name('form-radiologi');

@@ -3061,13 +3061,40 @@ class FormController extends Controller
             $pem_periksa->nama = Auth::guard('pegawai')->user()->nama;
         }
 
+        $gambar_slitlamp = DB::table('hasil_pemeriksaan_slit_lamp_gambar')->select('photo')->where('no_rawat', $no_rawat)->first();
+        // dd($gambar_slitlamp);
+        // $get_gambar_slitlamp = str_replace("simrs-rsba", "", env('APP_URL')) .'budiasih/hasilpemeriksaanslitlamp/pages/upload'. $gambar_slitlamp->photo;
+        // dd($get_gambar_slitlamp);
+        $gambarPath = $gambar_slitlamp->photo ?? null;
+        $get_gambar_slitlamp = null;
+        if ($gambarPath) {
+            $gambarClean = ltrim($gambarPath, '/');
+            $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
+            // If your app is on HTTPS and the target host supports HTTPS:
+            $get_gambar_slitlamp = preg_replace('#^http://#i', 'https://', $baseUrl) . '/budiasih/hasilpemeriksaanslitlamp/' . $gambarClean;
+        }
+        // dd($get_gambar_slitlamp);
+
         return view('form/pemeriksaan_slitlamp', [
             'detailpasien' => $detailpasien,
             'pem_periksa' => $pem_periksa,
             'cekriwayat_slitlamp' => $cekriwayat_slitlamp,
-            'no_rawat' => $no_rawat
+            'no_rawat' => $no_rawat,
+            'get_gambar_slitlamp' => $get_gambar_slitlamp,
+            'gambarPath' => $gambarPath
         ]);
     }
+    // public function slit_lamp_gambar($no_rawat){
+    //     $getberkas = DB::table('hasil_pemeriksaan_slit_lamp_gambar')->select('hasil_pemeriksaan_slit_lamp_gambar.photo')->where('no_rawat', '=',$no_rawat)->first();
+
+    //     if($getberkas->isNotEmpty()){
+    //         foreach ($getberkas as $key => $value) {
+    //             $getberkas[$key]->photo = str_replace("simrs-rsba", "", env('APP_URL')) .'budiasih\hasilpemeriksaanslitlamp\pages\upload'. $value->photo;
+    //         }
+    //     }
+    //     return array($getberkas);
+    // }
+
     public function oct(Request $request){
         // dd($request->all());
         // get session nama & kode poli
@@ -3090,11 +3117,26 @@ class FormController extends Controller
             $pem_periksa->nama = Auth::guard('pegawai')->user()->nama;
         }
 
+        $gambar_oct = DB::table('hasil_pemeriksaan_oct_gambar')->select('photo')->where('no_rawat', $no_rawat)->first();
+        // dd($gambar_oct);
+        // $get_gambar_oct = str_replace("simrs-rsba", "", env('APP_URL')) .'budiasih/hasilpemeriksaanslitlamp/pages/upload'. $gambar_oct->photo;
+        // dd($get_gambar_oct);
+        $gambarPathOCT = $gambar_oct->photo ?? null;
+        $get_gambar_oct = null;
+        if ($gambarPathOCT) {
+            $gambarCleanOCT = ltrim($gambarPathOCT, '/');
+            $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
+            // If your app is on HTTPS and the target host supports HTTPS:
+            $get_gambar_oct = preg_replace('#^http://#i', 'https://', $baseUrl) . '/budiasih/hasilpemeriksaanoct/' . $gambarCleanOCT;
+        }
+        // dd($get_gambar_oct);
+
         return view('form/pemeriksaan_oct', [
             'detailpasien' => $detailpasien,
             'pem_periksa' => $pem_periksa,
             'cekriwayat_oct' => $cekriwayat_oct,
-            'no_rawat' => $no_rawat
+            'no_rawat' => $no_rawat,
+            'get_gambar_oct' => $get_gambar_oct,
         ]);
     }
 
