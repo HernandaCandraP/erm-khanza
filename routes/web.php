@@ -165,6 +165,7 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
     Route::get('/form/operasi', 'FormController@operasi')->name('operasi');
 
     Route::get('/form/ambil_template', 'FormController@ambil_template')->name('ambil-template');
+    Route::get('/form/ambil_gambar/{getUrl}', 'FormController@ambil_gambar')->name('ambil-gambar');
 
     // Menu Rawat Inap
     Route::match(array('GET','POST'),'/menu-ranap', 'FormControllerRanap@menuranap')->name('menu-ranap');

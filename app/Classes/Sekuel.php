@@ -19,18 +19,18 @@ class Sekuel{
         return $alergi;
     }
 
-    public function getResep($norm){ 
+    public function getResep($norm){
         // ambil obat terakhir
         $listnorawat = DB::table('reg_periksa')->select('no_rawat')
             ->where('no_rkm_medis', $norm)
             ->where('kd_poli','!=','IGDK')
             ->orderby('tgl_registrasi', 'DESC')->limit(10)->get();
-    
+
         $arraylistnorawat = [];
         foreach ($listnorawat as $key => $value) {
             array_push($arraylistnorawat, $value->no_rawat);
-        }         
-        
+        }
+
         // ambil seluruh riwayat resep
         $datalistnorawatlengkap = DB::table('resep_obat as ro')->select('ro.no_resep', 'ro.no_rawat', 'ro.status', 'rd.*', 'db.nama_brng', 'db.letak_barang', 'db.ralan', 'gb.stok')
             ->join('resep_dokter as rd', 'rd.no_resep','=', 'ro.no_resep')
@@ -131,13 +131,13 @@ class Sekuel{
     public function getnopermintaan($prefik, $nama_tabel, $nama_kolom, $tanggal){
         $data = date('Ymd', strtotime($tanggal));
         $noorder = DB::table($nama_tabel)->where($nama_kolom,  'like', '%' . $data . '%')->orderby($nama_kolom, 'DESC');
-            
+
         if($noorder->count() == 0){
             $noorderpermintaan = $prefik. $data . sprintf("%04s", 1);
         }else{
             $kode_lama = $noorder->first()->$nama_kolom;
             $nomor_urut = (int)substr($kode_lama, 10);
-            $nomor_baru = $nomor_urut + 1; 
+            $nomor_baru = $nomor_urut + 1;
             $noorderpermintaan = $prefik. $data . sprintf("%04d", $nomor_baru);
         }
         return $noorderpermintaan;
@@ -147,7 +147,7 @@ class Sekuel{
         $listResep = " \r\n";
         foreach ($jumlah as $key => $value) {
             $namaObat = DB::table('databarang')->select('nama_brng')->where('kode_brng', $resep[$key])->first();
-            // if (!str_contains($namaObat->nama_brng, "Handsco") && !str_contains($namaObat->nama_brng, "Spuit") 
+            // if (!str_contains($namaObat->nama_brng, "Handsco") && !str_contains($namaObat->nama_brng, "Spuit")
             //     && !str_contains($namaObat->nama_brng, "Masker") && !str_contains($namaObat->nama_brng, "Aqua" )) {
             //     $listResep .= $namaObat->nama_brng . " " . $request->aturan_pakai[$key] . "\r\n";
             // }

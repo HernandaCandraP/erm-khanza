@@ -93,10 +93,28 @@
                                     Hasil Periksa
                                     <textarea class="form-control" rows="5" name="hasil_pemeriksaan" style="width: 200%" autocomplete="off">{{ old('hasil_pemeriksaan', $pem_periksa->hasil_pemeriksaan) }}</textarea>
                                 </div>
-                                <div class="w-100 pt-2"></div>
-                                <div class="col-12 text-left">
-                                    <div class="col-sm-12">
-                                        <button type="button" class="form-control btn btn-primary btn-sm" data-toggle="modal" data-target=".modal-gambar-slitlamp">Gambar Slit Lamp</button>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="row">
+                            <div class="col-12 text-left">
+                                Diagnosa Klinis
+                                <input type="text" name="diagnosa_klinis" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('diagnosa_klinis', $pem_periksa->diagnosa_klinis) }}">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="w-100 pt-2"></div>
+                        {{-- <div class="col-sm-6"> --}}
+                            <div class="col-12 text-left">
+                                <div class="col-sm-12">
+                                    {{-- variabel awal untuk ambil gambar--}}
+                                    @php
+
+                                    @endphp
+                                    <div class="row justify-content-around">
+                                        <button type="button" class="form-control btn btn-primary btn-sm" style="width: 45%; font-size: 14px;" data-toggle="modal" data-target=".modal-gambar-slitlamp">Gambar Slit Lamp</button>
+                                        {{-- eksekusi kode tombol ambil gambar --}}
+                                        <a href="{{ route('ambil-gambar', ['getUrl' => 'hasilpemeriksaanslitlamp', 'noRawat' => $detailpasien[0]->no_rawat]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 45%; font-size: 14px;">Ambil Gambar</a>
                                     </div>
                                     <div class="modal fade modal-gambar-slitlamp" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-lg">
@@ -153,22 +171,11 @@
                                                     <p class="text-muted mb-0">Gambar Slit Lamp belum ada.</p>
                                                 @endif
                                             </div>
-
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-sm-6">
-                          <div class="row">
-                            <div class="col-12 text-left">
-                                Diagnosa Klinis
-                                <input type="text" name="diagnosa_klinis" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('diagnosa_klinis', $pem_periksa->diagnosa_klinis) }}">
-                            </div>
-                            <div class="w-100 pt-2"></div>
-                          </div>
-                        </div>
+                        {{-- </div> --}}
                       </div>
                     </div>
                   </div>
