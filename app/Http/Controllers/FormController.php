@@ -3188,7 +3188,7 @@ class FormController extends Controller
         $cleanUrl_norawat = ltrim($request->noRawat, '/');
         $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
         // $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$hasil_pemeriksaan}/index.php?act=List&no_rawat=" . $cleanUrl_norawat;
-        $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$hasil_pemeriksaan}/login.php?act=login&usere=yanghack&passwordte=sialselamanya&no_rawat=" . $cleanUrl_norawat;
+        $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$hasil_pemeriksaan}/login.php?act=login&usere=budiasih&passwordte=budiasih1212&no_rawat=" . $cleanUrl_norawat;
         // dd($getUrl);
         return redirect()->away($getUrl);
     }
@@ -3300,7 +3300,7 @@ class FormController extends Controller
         elseif($request->tabel == 'HasilPemeriksaanOCT'){
             return $this->func_delete($request, 'hasil_pemeriksaan_oct', "false");
         }
-        elseif($request->tabel == 'hasilPemeriksaanOperasi'){
+        elseif($request->tabel == 'HasilPemeriksaanOperasi'){
             try{
                 DB::table('operasi')->where([['no_rawat','=', $request->no_rawat], ['tgl_operasi', '=',$request->tanggal]])->delete();
                 DB::table('laporan_operasi')->where([['no_rawat','=', $request->no_rawat], ['tanggal', '=',$request->tanggal]])->delete();

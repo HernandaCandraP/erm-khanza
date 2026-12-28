@@ -2054,7 +2054,7 @@ class FormControllerRanap extends Controller
         elseif($request->tabel == 'HasilPemeriksaanOCT'){
             return $this->func_delete($request, 'hasil_pemeriksaan_oct', "false");
         }
-        elseif($request->tabel == 'hasilPemeriksaanOperasi'){
+        elseif($request->tabel == 'HasilPemeriksaanOperasi'){
             try{
                 DB::table('operasi')->where([['no_rawat','=', $request->no_rawat], ['tgl_operasi', '=',$request->tanggal]])->delete();
                 DB::table('laporan_operasi')->where([['no_rawat','=', $request->no_rawat], ['tanggal', '=',$request->tanggal]])->delete();

@@ -71,7 +71,7 @@
                           <div class="row">
                             <div class="col-2 text-right">Operasi</div>
                             <div class="col-10 select2-purple">
-                            <select class="select2 form-control form-control-sm" name="kode_paket" id="kode_paket" data-placeholder="Nama Operasi" data-dropdown-css-class="select2-purple">
+                            <select class="select2 form-control form-control-sm" name="kode_paket" id="kode_paket" data-placeholder="Nama Operasi" data-dropdown-css-class="select2-purple" required>
                               <option value="" {{ old('kode_paket', $pem_periksa->kode_paket) == '-' ? 'selected' : '' }}></option>
                               @foreach ($paket_operasi as $poperasi)
                                 <option value="{{ $poperasi->kode_paket }}" {{ old('kode_paket', $pem_periksa->kode_paket) == $poperasi->kode_paket ? 'selected':'' }}>{{$poperasi->kode_paket}} | {{$poperasi->nm_perawatan}}</option>
