@@ -20,20 +20,26 @@
   <a href="{{ route('ekgranap', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/ekg') ? 'active' : '' }}">EKG/CTG</a>
 </div>
 <div class="col-sm-2 pt-2">
-  <a href="{{ route('ranap-usg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/usg') ? 'active' : '' }}">USG</a>
-</div>
-<div class="col-sm-2 pt-2">
   <a href="{{ route('ranap-persetujuan', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/persetujuan') ? 'active' : '' }}">Persetujuan</a>
 </div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('ranap-slit-lamp', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/slit_lamp') ? 'active' : '' }}">Pemeriksaan Slit Lamp</a>
-</div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('ranap-oct', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/oct') ? 'active' : '' }}">Pemeriksaan OCT</a>
-</div>
-<div class="col-sm-2 pt-2">
-  <a href="{{ route('ranap-operasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/operasi') ? 'active' : '' }}">Laporan Operasi</a>
-</div>
+@if(Session::get('username') == '0058' || Session::get('username') == '0092' || Session::get('username') == '0084')   
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('ranap-operasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/operasi') ? 'active' : '' }}">Laporan Operasi</a>
+  </div>
+@endif
+@if(Session::get('username') == '0092')
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('ranap-slit-lamp', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/slit_lamp') ? 'active' : '' }}">Pemeriksaan Slit Lamp</a>
+  </div>
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('ranap-oct', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/oct') ? 'active' : '' }}">Pemeriksaan OCT</a>
+  </div>
+@endif
+@if(Session::get('username') == '0100')
+  <div class="col-sm-2 pt-2">
+    <a href="{{ route('ranap-usg', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/usg') ? 'active' : '' }}">USG</a>
+  </div>
+@endif
 @if(Session::get('nm_sps') == '-')
   <div class="col-sm-2 pt-2">
     <a href="{{ route('edukasi', ['no_rawat' => $no_rawat]) }}" class="btn btn-sm btn-block btn-outline-info {{ Request::is('menu-ranap/edukasi') ? 'active' : '' }}">Edukasi</a>
