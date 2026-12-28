@@ -93,71 +93,6 @@
                                     Hasil Periksa
                                     <textarea class="form-control" rows="5" name="hasil_pemeriksaan" style="width: 200%" autocomplete="off">{{ old('hasil_pemeriksaan', $pem_periksa->hasil_pemeriksaan) }}</textarea>
                                 </div>
-                                <div class="w-100 pt-2"></div>
-                                <div class="col-12 text-left">
-                                    <div class="col-sm-12">
-                                        <button type="button" class="form-control btn btn-primary btn-sm" data-toggle="modal" data-target=".modal-gambar-slitlamp">Gambar Slit Lamp</button>
-                                    </div>
-                                    <div class="modal fade modal-gambar-slitlamp" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-lg">
-                                            <div class="modal-content p-3">
-                                                {{-- <div class="image">
-                                                    <img src="{{ asset($get_gambar_slitlamp) }}" alt="Berkas Gambar" class="img-fluid" width="200">
-                                                </div> --}}
-
-                                                @if(!empty($get_gambar_slitlamp))
-                                                    @php
-                                                        $ekstensi = strtolower(pathinfo(parse_url($get_gambar_slitlamp, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
-                                                    @endphp
-
-                                                    <div class="row">
-                                                        {{-- <div class="col-sm-6">
-                                                            <div class="row">
-                                                                <div class="col-4 text-right">Photo</div>
-                                                                <div class="col-7 text-break">{{ basename($gambarPath) }}</div>
-                                                            </div>
-                                                        </div> --}}
-                                                        <div class="col-sm-9">
-                                                            @if($ekstensi === 'pdf')
-                                                                <div class="mb-2">
-                                                                    <a href="{{ $get_gambar_slitlamp }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
-                                                                        Buka / Download PDF
-                                                                    </a>
-                                                                </div>
-                                                                <iframe src="{{ $get_gambar_slitlamp }}" class="w-100" style="height: 600px; border: 1px solid #ddd;"></iframe>
-                                                            @else
-                                                                <img src="{{ $get_gambar_slitlamp }}" alt="Hasil Slit Lamp" class="img-fluid w-100" />
-                                                            @endif
-                                                        </div>
-                                                        {{-- <div class="col-sm-6">
-                                                            @php
-                                                                $ekstensi = strtolower(pathinfo($get_gambar_slitlamp, PATHINFO_EXTENSION));
-                                                                // Mengubah path relatif menjadi URL publik Laravel
-                                                                $fileUrl = asset($get_gambar_slitlamp);
-                                                            @endphp
-                                                            <dd>{{$get_gambar_slitlamp}}</dd>
-
-                                                            @if($ekstensi === 'pdf')
-                                                                <div class="mb-2">
-                                                                    <a href="{{ $fileUrl }}" target="_blank" class="btn btn-sm btn-primary">
-                                                                        Buka / Download PDF
-                                                                    </a>
-                                                                </div>
-                                                                <iframe src="{{ $fileUrl }}" class="w-100" style="height: 600px; border: 1px solid #ddd;"></iframe>
-                                                            @else
-                                                                <img src="{{ $fileUrl }}" class="img-fluid w-100" />
-                                                            @endif
-                                                        </div> --}}
-                                                    </div>
-                                                @else
-                                                    <p class="text-muted mb-0">Gambar Slit Lamp belum ada.</p>
-                                                @endif
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                </div>
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -169,6 +104,45 @@
                             <div class="w-100 pt-2"></div>
                           </div>
                         </div>
+
+                        <div class="w-100 pt-2"></div>
+                        <div class="col-12 text-left">
+                            <div class="col-sm-12">
+                                <div class="row justify-content-around">
+                                    <button type="button" class="form-control btn btn-primary btn-sm" style="width: 45%; font-size: 14px;" data-toggle="modal" data-target=".modal-gambar-slitlamp">Gambar Slit Lamp</button>
+                                    {{-- eksekusi kode tombol ambil gambar --}}
+                                    <a href="{{ route('ambil-gambar', ['getUrl' => 'hasilpemeriksaanslitlamp', 'noRawat' => $detailpasien[0]->no_rawat]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 45%; font-size: 14px;">Ambil Gambar</a>
+                                </div>
+                            </div>
+                            <div class="modal fade modal-gambar-slitlamp" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content p-3">
+                                        @if(!empty($get_gambar_slitlamp))
+                                            @php
+                                                $ekstensi = strtolower(pathinfo(parse_url($get_gambar_slitlamp, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+                                            @endphp
+                                            <div class="row">
+                                                <div class="col-sm-9">
+                                                    @if($ekstensi === 'pdf')
+                                                        <div class="mb-2">
+                                                            <a href="{{ $get_gambar_slitlamp }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                                                                Buka / Download PDF
+                                                            </a>
+                                                        </div>
+                                                        <iframe src="{{ $get_gambar_slitlamp }}" class="w-100" style="height: 600px; border: 1px solid #ddd;"></iframe>
+                                                    @else
+                                                        <img src="{{ $get_gambar_slitlamp }}" alt="Hasil Slit Lamp" class="img-fluid w-100" />
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @else
+                                            <p class="text-muted mb-0">Gambar Slit Lamp belum ada.</p>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                       </div>
                     </div>
                   </div>

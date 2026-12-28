@@ -116,7 +116,7 @@
 
                             <div class="col-4 text-right pt-2">Jam Mulai</div>
                             <div class="col-8 pt-2 select2-purple">
-                                <input type="datetime-local" name="tanggal" class="form-control form-control-sm" placeholder="Waktu Selesai" 
+                                <input type="datetime-local" name="tanggal" class="form-control form-control-sm" placeholder="Waktu Selesai"
                                 value="{{ !empty($lap_op->tanggal) ? \Carbon\Carbon::parse($lap_op->tanggal)->format('Y-m-d H:i:s') : \Carbon\Carbon::now()->format('Y-m-d H:i:s') }}">
                             </div>
 
@@ -231,7 +231,7 @@
                                 @endforeach
                               </select>
                             </div>
-                            
+
                             <div class="col-4 text-right pt-2">Omloop</div>
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="omloop" id="omloop" data-placeholder="Pilih Omlop" data-dropdown-css-class="select2-purple">

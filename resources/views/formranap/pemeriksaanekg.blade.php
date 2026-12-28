@@ -63,7 +63,7 @@
                       <input type="date" name="tgl_perawatan2" class="form-control" placeholder="tgl_perawatan" value="{{Carbon\Carbon::now()->format('Y-m-d')}}" hidden>
                       <input type="time" name="jam_rawat" class="form-control" placeholder="jam_rawat" value="{{Carbon\Carbon::now()->format('H:i:s')}}" hidden>
                     </div>
-                    
+
                     <div class="form-inline row">
                       <div class="col-xs-6 pt-1">&emsp;&emsp; Tanggal &emsp;</div>
                       <div class="col-xs-6 pt-1">
@@ -128,6 +128,14 @@
                         <div class="col-sm-12">
                           Kesimpulan
                           <textarea class="form-control" rows="9" name="kesimpulan" autocomplete="off" style="width: 100%" required>{{ old('kesimpulan', $pem_ekg->kesimpulan) }}</textarea>
+                        </div>
+                        <div class="w-100 pt-2"></div>
+                        <div class="col-12 text-left">
+                            <div class="col-sm-12">
+                                <div class="row justify-content-around">
+                                    <a href="{{ route('ambil-gambar', ['getUrl' => 'hasilpemeriksaanekg', 'noRawat' => $detailpasien[0]->no_rawat]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 45%; font-size: 14px;">Ambil Gambar</a>
+                                </div>
+                            </div>
                         </div>
                       </div>
                     </div>

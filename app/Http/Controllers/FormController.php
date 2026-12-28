@@ -3075,6 +3075,12 @@ class FormController extends Controller
         }
         // dd($get_gambar_slitlamp);
 
+        // // test href link ambil gambar
+        // $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
+        // // If your app is on HTTPS and the target host supports HTTPS:
+        // $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . '/budiasih/' ;
+        // dd($getUrl);
+
         return view('form/pemeriksaan_slitlamp', [
             'detailpasien' => $detailpasien,
             'pem_periksa' => $pem_periksa,
@@ -3175,6 +3181,16 @@ class FormController extends Controller
             'paket_operasi' => $paket_operasi,
             'no_rawat' => $no_rawat
         ]);
+    }
+
+    public function ambil_gambar($hasil_pemeriksaan, Request $request) {
+        // dd($hasil_pemeriksaan, $request->all());
+        $cleanUrl_norawat = ltrim($request->noRawat, '/');
+        $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
+        // $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$hasil_pemeriksaan}/index.php?act=List&no_rawat=" . $cleanUrl_norawat;
+        $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$hasil_pemeriksaan}/login.php?act=login&usere=yanghack&passwordte=sialselamanya&no_rawat=" . $cleanUrl_norawat;
+        // dd($getUrl);
+        return redirect()->away($getUrl);
     }
 
     public function antrian(Request $request) {
