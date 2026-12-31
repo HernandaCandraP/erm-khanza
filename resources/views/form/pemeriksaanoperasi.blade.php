@@ -130,7 +130,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="operator1" id="operator1" data-placeholder="Pilih Operator 1" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('operator1', $pem_periksa->operator1) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($dokter as $dr)
+                                @foreach ($dokterOperator as $dr)
                                   <option value="{{ $dr->kd_dokter }}" {{ old('operator1', $pem_periksa->operator1) == $dr->kd_dokter ? 'selected':'' }}>{{$dr->kd_dokter}} | {{$dr->nm_dokter}}</option>
                                 @endforeach
                               </select>
@@ -140,7 +140,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="operator2" id="operator2" data-placeholder="Pilih Operator 2" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('operator2', $pem_periksa->operator2) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($dokter as $dr)
+                                @foreach ($dokterOperator as $dr)
                                   <option value="{{ $dr->kd_dokter }}" {{ old('operator2', $pem_periksa->operator2) == $dr->kd_dokter ? 'selected':'' }}>{{$dr->kd_dokter}} | {{$dr->nm_dokter}}</option>
                                 @endforeach
                               </select>
@@ -150,7 +150,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="dokter_anestesi" id="dokter_anestesi" data-placeholder="Pilih dr Anestesi" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('dokter_anestesi', $pem_periksa->dokter_anestesi) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($dokter as $dr)
+                                @foreach ($dokterAnestesi as $dr)
                                   <option value="{{ $dr->kd_dokter }}" {{ old('dokter_anestesi', $pem_periksa->dokter_anestesi) == $dr->kd_dokter ? 'selected':'' }}>{{$dr->kd_dokter}} | {{$dr->nm_dokter}}</option>
                                 @endforeach
                               </select>
@@ -160,7 +160,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="bidan" id="bidan" data-placeholder="Pilih Bidan" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('bidan', $pem_periksa->bidan) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatBidan as $pr)
                                     <option value="{{ $pr->nip }}" {{ old('bidan', $pem_periksa->bidan) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -170,7 +170,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="instrumen" id="instrumen" data-placeholder="Pilih Instrumen" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('instrumen', $pem_periksa->instrumen) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatOperator as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('instrumen', $pem_periksa->instrumen) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -186,7 +186,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="asisten_operator1" id="asisten_operator1" data-placeholder="Pilih Operator 1" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('asisten_operator1', $pem_periksa->asisten_operator1) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatOperator as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('asisten_operator1', $pem_periksa->asisten_operator1) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -196,7 +196,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="asisten_operator2" id="asisten_operator2" data-placeholder="Pilih Operator 2" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('asisten_operator2', $pem_periksa->asisten_operator2) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatOperator as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('asisten_operator2', $pem_periksa->asisten_operator2) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -206,7 +206,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="asisten_operator3" id="asisten_operator3" data-placeholder="Pilih Operator 3" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('asisten_operator3', $pem_periksa->asisten_operator3) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatOperator as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('asisten_operator3', $pem_periksa->asisten_operator3) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -216,7 +216,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="asisten_anestesi" id="asisten_anestesi" data-placeholder="Pilih Asisten Anestesi" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('asisten_anestesi', $pem_periksa->asisten_anestesi) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatAnestesi as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('asisten_anestesi', $pem_periksa->asisten_anestesi) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -226,7 +226,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="perawaat_resusitas" id="perawaat_resusitas" data-placeholder="Pilih Perawat Resusitas" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('perawaat_resusitas', $pem_periksa->perawaat_resusitas) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatOperator as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('perawaat_resusitas', $pem_periksa->perawaat_resusitas) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>
@@ -236,7 +236,7 @@
                             <div class="col-8 pt-2 select2-purple">
                               <select class="select2 form-control form-control-sm" name="omloop" id="omloop" data-placeholder="Pilih Omlop" data-dropdown-css-class="select2-purple">
                                 <option value="" {{ old('omloop', $pem_periksa->omloop) == '-' ? 'selected' : '' }}></option>
-                                @foreach ($perawat as $pr)
+                                @foreach ($perawatOperator as $pr)
                                   <option value="{{ $pr->nip }}" {{ old('omloop', $pem_periksa->omloop) == $pr->nip ? 'selected':'' }}>{{$pr->nip}} | {{$pr->nama}}</option>
                                 @endforeach
                               </select>

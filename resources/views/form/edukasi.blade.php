@@ -126,6 +126,15 @@
                             <option value="Re-Demontrasi" {{ old('hasil_verifikasi', $edukasi->hasil_verifikasi) == 'Re-Demontrasi' ? 'selected':'' }}>Re-Demontrasi</option>
                           </select>
                         </div>
+                        
+                        {{-- <div class="col-12 text-left">
+                            <div class="col-sm-12">
+                                <div class="row justify-content-around">
+                                    <a href="{{ route('ranap-ambil-gambar-edukasi', ['getUrl' => 'pelaksanaanedukasi', 'tanggal' => $tgl_edukasi->tanggal, 'noRawat' => $detailpasien[0]->no_rawat]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 45%; font-size: 14px;">Ambil Gambar</a>
+                                </div>
+                            </div>
+                        </div> --}}
+
                       </div>
                     </div>
                   </div>
@@ -161,7 +170,10 @@
                     @foreach ($list_pelaksanaan_edu as $no => $key)
                     <tr>
                         <th scope="row"> {{$no+1}}. </th>
-                        <td>{{$key->no_rawat}}</td>
+                        <td>{{$key->no_rawat}}
+                            <br>
+                            <a href="{{ route('ranap-ambil-gambar-edukasi', ['getUrl' => 'pelaksanaanedukasi', 'tanggal' => $key->tanggal, 'noRawat' => $key->no_rawat]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; font-size: 14px;">Ambil Gambar</a>    
+                        </td>
                         <td>{{$key->tanggal}}</td>
                         <td>{{$key->nama}}</td>
                         <td>{{$key->materi_edukasi}}</td>

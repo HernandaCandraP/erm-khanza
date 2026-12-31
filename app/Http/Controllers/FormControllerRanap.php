@@ -763,6 +763,7 @@ class FormControllerRanap extends Controller
         //     $edukasi = DB::table('pelaksanaan_informasi_edukasi')->select('pelaksanaan_informasi_edukasi.*', 'pegawai.nama')->where('no_rawat', '=',$no_rawat)->leftjoin('pegawai', 'pegawai.nik', 'pelaksanaan_informasi_edukasi.nik')->first();
         // }else{
             $edukasi = DB::table('pelaksanaan_informasi_edukasi')->first();
+            // dd($edukasi);
             foreach ($edukasi as $key => $value) {
                 $edukasi->$key = "";
             }
@@ -777,14 +778,37 @@ class FormControllerRanap extends Controller
             ->leftjoin('pegawai', 'pegawai.nik', 'pelaksanaan_informasi_edukasi.nik')
             ->orderby('pelaksanaan_informasi_edukasi.tanggal', 'DESC')->get();
 
+        // $tgl_edukasi = DB::table('pelaksanaan_informasi_edukasi')->first();
+        // dd($tgl_edukasi);
+
         // dd($edukasi);
         return view('form/edukasi', [
             'detailpasien' => $detailpasien,
             'edukasi' => $edukasi,
             'cekriwayatedukasi' => $cekriwayatedukasi,
             'list_pelaksanaan_edu' => $list_pelaksanaan_edu,
-            'no_rawat' => $no_rawat
+            'no_rawat' => $no_rawat,
+            // 'tgl_edukasi' => $tgl_edukasi
         ]);
+    }
+
+    //ambil gambar edukasi
+    public function ambil_gambar_edukasi($url_persetujuan, Request $request) {
+        // dd($url_persetujuan, $request->all());
+        // dd(DB::table('antripelaksanaanedukasi')->get());
+        // dd(DB::table('bukti_pelaksanaan_informasi_edukasi')->where([['no_rawat', $request->noRawat], ['tanggal', $request->tanggal]])->delete());
+        // dd(DB::table('bukti_pelaksanaan_informasi_edukasi')->where('no_rawat', $request->noRawat)->where('tanggal', $request->tanggal)->delete());
+        DB::table('antripelaksanaanedukasi')->delete();
+        DB::table('antripelaksanaanedukasi')->insert([
+            'no_rawat' => $request->noRawat,
+            'tanggal' => $request->tanggal
+        ]);
+        // DB::table('bukti_pelaksanaan_informasi_edukasi')->where([['no_rawat', $request->noRawat], ['tanggal', $request->tanggal]])->delete();
+        DB::table('bukti_pelaksanaan_informasi_edukasi')->where('no_rawat', $request->noRawat)->where('tanggal', $request->tanggal)->delete();
+        $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
+        $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$url_persetujuan}/login.php?iyem=a2hrTEdoQnpCaURiV3NnL0k4V1phNnBFZjNOTXc0UWQvOTZDODQyeWcyUXNyQkpEQldBR3ZKRVExQm8zNFI2bEZwM1pwZUJ1K0F4SFZHTnhqRnR6QVE9PQ==";
+        // dd($getUrl);
+        return redirect()->away($getUrl);
     }
 
     public function edukasihapus(Request $request){
@@ -1729,6 +1753,7 @@ class FormControllerRanap extends Controller
         ]);
     }
     public function ri_operasi(Request $request){
+        // dd(1);
         $kd_dokter = Session::get('username');
         $nmpoli = Session::get('nmpoli');
 
@@ -1750,15 +1775,23 @@ class FormControllerRanap extends Controller
             }
         }
 
-        $dokter = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->get();
+        $dokterOperator = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->whereIn('d.kd_dokter', ['0084', '0104', '0100'])->get();
+        $dokterAnestesi = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->whereIn('d.kd_dokter', ['0082', '0102'])->get();
         $perawat = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->get();
+        $perawatOperator = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->whereIn('p.nip', ['146', '281', '419', '390', '332', '26442'])->get();
+        $perawatAnestesi = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->whereIn('p.nip', ['02.02.23.383', '332'])->get();
+        $perawatBidan = DB::table('petugas as b')->select('b.nip', 'b.nama', 'b.kd_jbtn')->where('status', '1')->whereIn('b.kd_jbtn', ['J008'])->get();
         $paket_operasi = DB::table('paket_operasi')->where('status', '1')->orderby('nm_perawatan', 'ASC')->get();
 
         return view('formranap/pemeriksaanoperasi', [
             'detailpasien' => $detailpasien,
             'pem_periksa' => $pem_periksa,
-            'dokter' => $dokter,
+            'dokterOperator' => $dokterOperator,
+            'dokterAnestesi' => $dokterAnestesi,
             'perawat' => $perawat,
+            'perawatOperator' => $perawatOperator,
+            'perawatAnestesi' => $perawatAnestesi,
+            'perawatBidan' => $perawatBidan,
             'lap_op' => $lap_op,
             'paket_operasi' => $paket_operasi,
             'no_rawat' => $no_rawat

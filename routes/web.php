@@ -166,6 +166,8 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
 
     Route::get('/form/ambil_template', 'FormController@ambil_template')->name('ambil-template');
     Route::get('/form/ambil_gambar/{getUrl}', 'FormController@ambil_gambar')->name('ambil-gambar');
+    
+    Route::get('/form/ambil_gambar_persetujuan/{getUrl}', 'FormController@ambil_gambar_persetujuan')->name('ambil-gambar-persetujuan');
 
     // Menu Rawat Inap
     Route::match(array('GET','POST'),'/menu-ranap', 'FormControllerRanap@menuranap')->name('menu-ranap');
@@ -194,6 +196,8 @@ Route::group(['middleware' => ['auth:pegawai', 'is_dokter']], function () {
     Route::get('/menu-ranap/slit_lamp', 'FormControllerRanap@ri_slit_lamp')->name('ranap-slit-lamp');
     Route::get('/menu-ranap/oct', 'FormControllerRanap@ri_oct')->name('ranap-oct');
     Route::get('/menu-ranap/operasi', 'FormControllerRanap@ri_operasi')->name('ranap-operasi');
+
+    Route::get('/menu-ranap/ambil_gambar_edukasi/{getUrl}', 'FormControllerRanap@ambil_gambar_edukasi')->name('ranap-ambil-gambar-edukasi');
 
     // Menu Radologi
     Route::match(array('GET','POST'),'/menu-radiologi', 'FormControllerRad@menuradiologi')->name('menu-radiologi');

@@ -3008,6 +3008,25 @@ class FormController extends Controller
             'dataTemplate' => $dataTemplate
         ]);
     }
+    //ambil gambar persetujuan
+    public function ambil_gambar_persetujuan($url_persetujuan, Request $request) {
+        // dd($url_persetujuan, $request->all());
+        // dd(DB::table('bukti_persetujuan_penolakan_tindakan_penerimainformasi')->where('no_pernyataan', $request->noPernyataan)->get());
+        // dd(DB::table('bukti_persetujuan_penolakan_tindakan_saksikeluarga')->where('no_pernyataan', $request->noPernyataan)->get());
+        // $cleanUrl_norawat = ltrim($request->noRawat, '/');
+        DB::table('antripersetujuan')->delete();
+        DB::table('antripersetujuan')->insert([
+            'no_pernyataan' => $request->noPernyataan,
+            'no_rawat' => $request->noRawat
+        ]);
+        DB::table('bukti_persetujuan_penolakan_tindakan_penerimainformasi')->where('no_pernyataan', $request->noPernyataan)->delete();
+        DB::table('bukti_persetujuan_penolakan_tindakan_saksikeluarga')->where('no_pernyataan', $request->noPernyataan)->delete();
+        $baseUrl = rtrim(str_replace('simrs-rsba', '', config('app.url') ?: url('/')),'/');
+        $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$url_persetujuan}/login.php?iyem=a2hrTEdoQnpCaURiV3NnL0k4V1phNnBFZjNOTXc0UWQvOTZDODQyeWcyUXNyQkpEQldBR3ZKRVExQm8zNFI2bEZwM1pwZUJ1K0F4SFZHTnhqRnR6QVE9PQ==";
+        // $getUrl = preg_replace('#^http://#i', 'https://', $baseUrl) . "/budiasih/{$url_persetujuan}/index.php?act=Kamera";
+        // dd($getUrl);
+        return redirect()->away($getUrl);
+    }
     //kontroller data template persetujuan
     //versi 1
     public function ambil_template(Request $request): JsonResponse {
@@ -3169,14 +3188,24 @@ class FormController extends Controller
         }
 
         $dokter = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->get();
+        $dokterOperator = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->whereIn('d.kd_dokter', ['0084', '0104', '0100'])->get();
+        $dokterAnestesi = DB::table('dokter as d')->select('d.kd_dokter', 'd.nm_dokter')->where('status', '1')->whereIn('d.kd_dokter', ['0082', '0102'])->get();
         $perawat = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->get();
+        $perawatOperator = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->whereIn('p.nip', ['146', '281', '419', '390', '332', '26442'])->get();
+        $perawatAnestesi = DB::table('petugas as p')->select('p.nip', 'p.nama')->where('status', '1')->whereIn('p.nip', ['02.02.23.383', '332'])->get();
+        $perawatBidan = DB::table('petugas as b')->select('b.nip', 'b.nama', 'b.kd_jbtn')->where('status', '1')->whereIn('b.kd_jbtn', ['J008'])->get();
         $paket_operasi = DB::table('paket_operasi')->where('status', '1')->orderby('nm_perawatan', 'ASC')->get();
 
         return view('form/pemeriksaanoperasi', [
             'detailpasien' => $detailpasien,
             'pem_periksa' => $pem_periksa,
             'dokter' => $dokter,
+            'dokterOperator' => $dokterOperator,
+            'dokterAnestesi' => $dokterAnestesi,
             'perawat' => $perawat,
+            'perawatOperator' => $perawatOperator,
+            'perawatAnestesi' => $perawatAnestesi,
+            'perawatBidan' => $perawatBidan,
             'lap_op' => $lap_op,
             'paket_operasi' => $paket_operasi,
             'no_rawat' => $no_rawat

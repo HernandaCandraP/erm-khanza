@@ -214,7 +214,7 @@
                             </div>
                             <div class="col-5">
                               <div class="form-group">
-                                <select class="form-control select2" name="hubungan_penerima_informasi" id="hubungan_penerima_informasi">
+                                <select class="form-control form-control-sm select2" name="hubungan_penerima_informasi" id="hubungan_penerima_informasi">
                                   <option value="Diri Sendiri" {{ old('hubungan_penerima_informasi', $pem_persetujuan->hubungan_penerima_informasi) == 'Diri Sendiri' ? 'selected':'' }}>Diri Sendiri</option>
                                   <option value="Orang Tua" {{ old('hubungan_penerima_informasi', $pem_persetujuan->hubungan_penerima_informasi) == 'Orang Tua' ? 'selected':'' }}>Orang Tua</option>
                                   <option value="Anak" {{ old('hubungan_penerima_informasi', $pem_persetujuan->hubungan_penerima_informasi) == 'Anak' ? 'selected':'' }}>Anak</option>
@@ -271,7 +271,7 @@
                                     </div>
                                     <div class="col-9">
                                         <div class="form-group">
-                                            <select class="form-control select2" name="jk_penerima_informasi" id="jk_penerima_informasi">
+                                            <select class="form-control form-control-sm select2" name="jk_penerima_informasi" id="jk_penerima_informasi">
                                                 <option value="L" {{ old('jk_penerima_informasi', $pem_persetujuan->jk_penerima_informasi) == 'L' ? 'selected':'' }}>Laki-laki</option>
                                                 <option value="P" {{ old('jk_penerima_informasi', $pem_persetujuan->jk_penerima_informasi) == 'P' ? 'selected':'' }}>Perempuan</option>
                                             </select>
@@ -321,6 +321,23 @@
                         </div>
                         {{-- <div class="col-2"><input type="text" name="nip" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('nip', $pem_persetujuan->nip) }}"></div>
                         <div class="col-4"><input type="text" name="nip" class="form-control" autocomplete="off" style="width: 100%" value="{{ old('nip', $pem_persetujuan->nip) }}"></div> --}}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4>Ambil Gambar</h4>
+                  </div>
+                  <div class="card card-primary card-outline">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-12 text-left">
+                            <div class="col-sm-12">
+                                <div class="row justify-content-around">
+                                    <a href="{{ route('ambil-gambar-persetujuan', ['getUrl' => 'persetujuantindakan', 'noPernyataan' => $pem_persetujuan->no_pernyataan, 'noRawat' => $detailpasien[0]->no_rawat]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 45%; font-size: 14px;">Ambil Gambar</a>
+                                </div>
+                            </div>
+                        </div>
                       </div>
                     </div>
                   </div>
